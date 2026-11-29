@@ -3,4 +3,5 @@ assets/videos/*
 *.mov
 !assets/videos/CEM.mp4
 !assets/videos/HUD.mp4
+!assets/videos/Machine_Drawing.mp4
 .DS_Store

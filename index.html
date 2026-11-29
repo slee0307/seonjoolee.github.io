@@ -539,10 +539,12 @@
     // ================= Loader helpers =================
     // Editing switch: set true to restore the opening sentence and fade-in.
     const SHOW_INTRO = false;
+    // Preserve the incoming URL bypass as well as the iCloud editing switch.
+    const skipIntro = new URLSearchParams(location.search).get("skipIntro") === "1";
     const loader = document.getElementById("loader");
     const loaderTextEl = document.getElementById("loaderText");
     const LOADER_LINE = "Now you’re entering my mindspace...";
-    if (!SHOW_INTRO) {
+    if (!SHOW_INTRO || skipIntro) {
       loader?.remove();
       document.body.classList.add("skip-intro");
     }
@@ -919,7 +921,7 @@ function openWork(card) {
     // -------- MAIN INIT --------
     (async function init(){
       // 0) typing first
-      if (SHOW_INTRO) await typeText(loaderTextEl, LOADER_LINE, 90);
+      if (SHOW_INTRO && !skipIntro) await typeText(loaderTextEl, LOADER_LINE, 90);
 
       // 1) Load manifest (root manifest.json)
       let manifest;
@@ -1068,7 +1070,7 @@ const cards = [];
 const alignCards = [];
 
 
-const featuredIds = ["stzs77hykka", "cem", "sam_and_cem", "trailer", "outside2", "mood_conductor", "hand_tracking", "unknown_world", "lunar_hud", "sensing_altadena"];
+const featuredIds = ["stzs77hykka", "cem", "sam_and_cem", "trailer", "outside2", "mood_conductor", "hand_tracking", "unknown_world", "lunar_hud", "sensing_altadena", "second_loop", "machine_drawing"];
 
 // ❌ const 삭제하고 let만 사용
 let orderedWorks = priorityWorks.concat(otherWorks);
@@ -1095,6 +1097,9 @@ for (const featuredId of featuredIds.slice().reverse()) {
       }
 
       function frontPos(index){
+        if (index === 10) return new THREE.Vector3(-5, 6, FRONT_Z - 3);
+        // Keep the Map study in the opening gallery without moving the newer iCloud cards.
+        if (index === 11) return new THREE.Vector3(17, 6, FRONT_Z - 3);
         // Spatial-only swaps: Sam ↔ Lunar HUD, Sound in Your Hands ↔ Sensing Altadena.
         // Project ordering and list targets remain independent of these slots.
         index = ({ 2: 8, 8: 2, 6: 9, 9: 6 })[index] ?? index;
@@ -1124,22 +1129,34 @@ for (const featuredId of featuredIds.slice().reverse()) {
         return new THREE.Vector3(cx, cy, z);
       }
 
-      for (let i = 0; i < CARD_COUNT; i++){
+      // Additional side-gallery copies preserved from the incoming layout commits.
+      const sideCopies = [
+        { id: "partical", angle: -60, height: 3 },
+        { id: "machine_signal", angle: -85, height: -2 },
+        { id: "ascii", angle: 90, height: 4 }
+      ].filter(copy => orderedWorks.some(work => work.id === copy.id));
+      for (let i = 0; i < CARD_COUNT + sideCopies.length; i++){
         // ✅ 1) orderedWorks 전체를 먼저 한 번씩 생성
         // ✅ 2) 남는 카드만 랜덤으로 채움
-        const work = (i < orderedWorks.length) ? orderedWorks[i] : pickSurroundingWork(i - orderedWorks.length);
+        const sideCopy = sideCopies[i - CARD_COUNT];
+        const work = sideCopy ? orderedWorks.find(work => work.id === sideCopy.id)
+          : (i < orderedWorks.length) ? orderedWorks[i] : pickSurroundingWork(i - orderedWorks.length);
         const mat  = createMaterial(work);
 
         // Keep these neighboring featured cards from growing into each other on reload.
         const spacedFeatured = i < frontCount && ["sam_and_cem", "trailer", "mood_conductor"].includes(work.id);
-        const fixedHeights = { lunar_hud: 3.2, sensing_altadena: 4.7, hand_tracking: 3.2 };
+        const fixedHeights = { lunar_hud: 3.2, sensing_altadena: 4.7, hand_tracking: 3.2, second_loop: 6, machine_drawing: 4.7 };
         const h = fixedHeights[work.id] ?? (spacedFeatured ? 4.7 : (6.5 + Math.random() * 6.5) * (9/16));
         const w = h * work.thumbAspect;
         const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
 
 
         // Preserve the featured composition; spread all remaining cards around the viewer.
-        const p = (i < frontCount) ? frontPos(i) : surroundingPos(i - frontCount);
+        const p = sideCopy ? galleryCenter.clone().add(new THREE.Vector3(
+          Math.sin(THREE.MathUtils.degToRad(sideCopy.angle)) * 28,
+          sideCopy.height,
+          -Math.cos(THREE.MathUtils.degToRad(sideCopy.angle)) * 28
+        )) : (i < frontCount) ? frontPos(i) : surroundingPos(i - frontCount);
         mesh.position.copy(p);
 
         const isPriority = prIndex.has(work.id);
@@ -1361,7 +1378,7 @@ for (const featuredId of featuredIds.slice().reverse()) {
       }
 
       document.body.classList.add("revealed");
-      if (SHOW_INTRO) setTimeout(hideLoader, 700);
+      if (SHOW_INTRO && !skipIntro) setTimeout(hideLoader, 700);
       initHandTracking();
 
       // 5) Look control (drag)
@@ -1617,7 +1634,9 @@ for (const featuredId of featuredIds.slice().reverse()) {
 
               const baseBright = THREE.MathUtils.lerp(1.0, 0.45, fade) * overlayDim * priorityBrightMul;
               const bright = isHover ? Math.min(1.15, baseBright + 0.25) : baseBright;
-              m.material.color.setScalar(bright);
+              const floatingBrightness = m.userData.work.id === "second_loop" ? 0.75
+                : m.userData.work.id === "machine_drawing" ? 0.8 : 1.0;
+              m.material.color.setScalar(bright * floatingBrightness);
             }
           }
 
