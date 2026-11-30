@@ -315,17 +315,55 @@
     .view-button svg { width:28px; height:24px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
     .view-button::after { content:attr(aria-label); position:absolute; top:44px; left:50%; transform:translateX(-50%); white-space:nowrap; font:12px system-ui,sans-serif; opacity:0; pointer-events:none; }
     .view-button:hover::after, .view-button:focus-visible::after { opacity:1; }
+    #viewToggle .view-button {
+      color:#d2f7aa;
+      opacity:.85;
+      border-radius:12px;
+      background:rgba(14,24,12,.32);
+      backdrop-filter:blur(6px);
+      transition:opacity .2s, background .2s;
+    }
+    #viewToggle .view-button svg {
+      filter:drop-shadow(0 1px 2px rgba(0,0,0,.65)) drop-shadow(0 0 5px rgba(190,242,142,.5));
+    }
+    #viewToggle #listView svg {
+      filter:drop-shadow(0 1px 2px rgba(0,0,0,.65)) drop-shadow(0 0 3px rgba(215,255,180,1)) drop-shadow(0 0 10px rgba(190,242,142,1)) drop-shadow(0 0 22px rgba(170,240,110,.9));
+    }
+    #viewToggle .view-button[aria-pressed="true"],
+    #viewToggle .view-button:hover,
+    #viewToggle .view-button:focus-visible { opacity:1; background:rgba(14,24,12,.48); }
+    #viewToggle .view-button:focus-visible { outline-color:#d2f7aa; }
+    #viewToggle .list-view-cue {
+      position:absolute; left:calc(100% - 7px); top:22px;
+      width:25px; height:36px;
+      color:#d2f7aa; opacity:0; pointer-events:none;
+      filter:drop-shadow(0 1px 2px rgba(0,0,0,.8)) drop-shadow(0 0 3px rgba(215,255,180,1)) drop-shadow(0 0 9px rgba(190,242,142,1)) drop-shadow(0 0 20px rgba(170,240,110,.85));
+      transition:opacity .2s;
+      overflow:visible;
+    }
+    body.revealed:not(.list-view):not(.project-open) #viewToggle .list-view-cue { opacity:1; }
+    .list-cursor-shape { transform-origin:2px 2px; }
+    .list-click-rays { opacity:0; }
+    body.revealed:not(.list-view):not(.project-open) .list-cursor-shape { animation:list-cursor-click 2s ease-in-out infinite; }
+    body.revealed:not(.list-view):not(.project-open) .list-click-rays { animation:list-cursor-rays 2s ease-in-out infinite; }
+    @keyframes list-cursor-click {
+      0%, 28%, 75%, 100% { transform:translate(0,0) scale(1); }
+      45%, 53% { transform:translate(-2px,-2px) scale(.88); }
+    }
+    @keyframes list-cursor-rays {
+      0%, 34%, 72%, 100% { opacity:0; }
+      46%, 53% { opacity:.8; }
+    }
     /* First-visit cue: two gentle pulses, then a quiet glow until List View opens. */
-    body.revealed #listView.discover-list { opacity:.8; }
+    body.revealed #listView.discover-list { opacity:.95; }
     body.revealed #listView.discover-list svg {
-      filter:drop-shadow(0 0 4px rgba(234,234,255,.55));
-      animation:list-discovery-glow 2.4s ease-in-out 2;
+      animation:list-discovery-glow 2s ease-in-out 2;
     }
     body.revealed #listView.discover-list:hover,
     body.revealed #listView.discover-list:focus-visible { opacity:1; }
     @keyframes list-discovery-glow {
-      0%, 100% { filter:drop-shadow(0 0 4px rgba(234,234,255,.45)); }
-      50% { filter:drop-shadow(0 0 7px rgba(234,234,255,.9)) drop-shadow(0 0 12px rgba(234,234,255,.3)); }
+      0%, 100% { filter:drop-shadow(0 1px 2px rgba(0,0,0,.65)) drop-shadow(0 0 3px rgba(215,255,180,1)) drop-shadow(0 0 10px rgba(190,242,142,1)) drop-shadow(0 0 22px rgba(170,240,110,.9)); }
+      50% { filter:drop-shadow(0 1px 2px rgba(0,0,0,.65)) drop-shadow(0 0 4px rgba(215,255,180,1)) drop-shadow(0 0 13px rgba(190,242,142,1)) drop-shadow(0 0 28px rgba(170,240,110,1)); }
     }
     #projectList { position:fixed; inset:88px 0 0; z-index:5; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#555 transparent; visibility:hidden; }
     #projectList.active { visibility:visible; }
@@ -549,6 +587,10 @@
     <button class="view-button" id="listView" type="button" aria-label="List View" aria-pressed="false">
       <svg viewBox="0 0 32 24" aria-hidden="true"><path d="M10 5h19M10 12h19M10 19h19"/><circle cx="4" cy="5" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="19" r="1"/></svg>
     </button>
+    <svg class="list-view-cue" viewBox="0 0 16 23" fill="none" aria-hidden="true">
+      <path class="list-click-rays" d="M-3 1h-3M1-3v-3M-2-2l-2-2" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
+      <path class="list-cursor-shape" fill="currentColor" fill-rule="evenodd" shape-rendering="crispEdges" d="M1 1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v1h1v2h-4v1h1v2h1v2h-1v1H9v-1H8v-2H7v-2H6v-1H5v1H4v1H3v1H1ZM2 3v14h1v-1h1v-1h1v-1h1v1h1v1h1v2h1v2h2v-2h-1v-2H9v-2h4v-1h-1v-1h-1v-1h-1v-1H9V9H8V8H7V7H6V6H5V5H4V4H3V3Z"/>
+    </svg>
   </div>
   <section id="projectList" aria-label="Projects in chronological order" aria-hidden="true" inert><ol id="projectRows"></ol></section>
   <div id="nav">
