@@ -38,6 +38,7 @@
       ['program', 'Program'], ['collaboratingInstitutions', 'Collaborating Institutions'],
       ['medium', 'Medium'], ['materials', 'Materials'], ['hardware', 'Hardware'],
       ['softwareCode', 'Software'], ['technologies', 'Technologies'],
+      ['aiModelDataset', 'AI Model & Dataset'],
       ['dimensions', 'Dimensions'], ['role', 'Role'], ['organization', 'Organization'], ['collaborators', 'Collaborators']
     ];
     const entries = fields.map(([key, label]) => {
@@ -224,12 +225,12 @@
         } else {
         const description = document.createElement('p');
         description.className = 'full-project-description';
-        description.textContent = work.description;
+        description.textContent = work.detailDescription ?? work.description;
         const section = document.createElement('div');
         section.className = 'project-description-section';
         const prose = document.createElement('div');
         prose.className = 'project-prose';
-        if (work.description) prose.appendChild(description);
+        if (description.textContent) prose.appendChild(description);
         const feature = featureFor(work);
         if (feature) prose.appendChild(feature);
         const metadata = metadataFor(work);
@@ -240,7 +241,8 @@
         }
         section.appendChild(prose);
         article.appendChild(section);
-        const slides = media(work);
+        const slides = media(work).map((slide,index)=>work.detailMediaCaptions?.[index]
+          ? {...slide,caption:work.detailMediaCaptions[index]} : slide);
         if (slides.length) article.appendChild(mediaGallery(slides, work.title, embed, work.mediaLayout, work.imageHeading));
         if (work.mediaCaption) {
           const caption = document.createElement('p');

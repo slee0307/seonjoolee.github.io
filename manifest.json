@@ -201,7 +201,7 @@
       "title": "Sensing Altadena",
       "year": 2026,
       "status": "ongoing",
-      "description": "",
+      "description": "Sensing Altadena is an ongoing interactive data visualization project developed in collaboration with Caltech scientists as part of the Data to Discovery (D2D) program. Focusing on the 2025 Eaton Fire in Los Angeles, the project explores the relationship between human sensory experiences and scientific measurements, examining how different forms of observation can contribute to a more layered understanding of environmental risk.\n\nThe visualization also incorporates scientific datasets, including air monitoring and environmental contamination measurements, to explore the relationship between what people could perceive and the environmental hazards they could not directly sense.\n\nRather than treating human experiences and scientific measurements as opposing forms of evidence, the project investigates how these different ways of observing might complement one another. As an ongoing exploration, it brings qualitative accounts and quantitative measurements together through interactive storytelling and spatial visualization.",
       "file": "fire.png",
       "thumb": "Fire.png",
       "slides": [],
@@ -210,7 +210,7 @@
         "materials": "",
         "hardware": "",
         "softwareCode": "HTML · CSS · JavaScript",
-        "technologies": "",
+        "technologies": "3D Scanning, Particle Simulation, Interactive Data Visualization",
         "dimensions": "",
         "role": "Art Fellow — Research, Data Collection & Interactive Visualization",
         "organization": "",
@@ -363,7 +363,13 @@
         "Map.jpg"
       ],
       "description": "Second Loop — Drawing Studies\n\nMachine Self-Observation / Generative Drawing / Mapping\n\nThis study explores how a machine might construct an image of its own body through partial observations.\n\nA camera observes a physical structure defined as the machine's body. Because it cannot see the entire body from a single position, the camera changes its angle every ten seconds, attempting to capture different parts of its body. Each camera image is translated into contours, which gradually accumulate into a layered drawing.\n\nInspired by the concept of palimpsest, where new marks are layered over traces of the past, earlier contours fade into gray while new observations are added. Rather than replacing previous images, each new observation builds upon them, creating a visual record of the machine's repeated attempts to observe itself.\n\nThe resulting self-portrait is not a complete representation of the body, but a collection of partial views recorded over time.\n\nAlongside the drawing system, A Map of Partial Views visualizes the camera's observation positions, field of view, and blind spots, revealing how the machine's representation is shaped by what it can and cannot see.\n\nTogether, these experiments investigate the relationship between sensing, movement, and representation, asking how a machine might come to know its own body through repeated, incomplete observations.",
-      "year": 2026
+      "year": 2026,
+      "metadata": {
+        "medium": "Computational Drawing, Robotic Installation",
+        "hardware": "Camera, Servo Motor, ESP32",
+        "softwareCode": "TouchDesigner, Arduino IDE",
+        "technologies": "Computer Vision, Contour Extraction, Image Processing, Physical Computing"
+      }
     },
     {
       "id": "second_loop",
@@ -373,7 +379,8 @@
       "thumb": "assets/images/Second_Loop.jpg",
       "thumbAspect": 0.6470588235294118,
       "description": "Ongoing Research · 2026\n\nIf human self-reflection is the first loop, what might a second loop look like for machines?\n\nSecond Loop is an ongoing practice-based research project exploring the possibility of machine self-reflection through sensing, embodiment, and feedback.\n\nThe first loop refers to the human process of observing, interpreting, and reflecting on oneself. The second loop extends this process to machines, asking what happens when a machine turns its perception away from the external world and toward its own body.\n\nThrough experiments in self-observation, partial representations, and feedback, the project investigates how a machine's perception of its own body might influence its behavior, reshape its relationship to its original purpose, and challenge our understanding of self-awareness.",
-      "year": 2026
+      "year": 2026,
+      "status": "ongoing"
     },
     {
       "id": "sam_and_cem",
@@ -401,6 +408,7 @@
       "file": "",
       "youtube": "https://youtu.be/StzS77HykKA",
       "slides": [
+        "Rorschach.png",
         "rorschach_01.jpg",
         "rorschach_02.jpg",
         "rorschach_03.jpg"
@@ -408,15 +416,79 @@
       "description": "Rorschach Test for a Machine takes the form of a zine, but its primary medium is not print—it is an encounter. At its center is a staged act: a human hand places a deconstructed image onto an analog overhead projector, casting light through fragments toward a mechanical eye. A webcam receives this projection, translating it into data for a language model, which responds with two simultaneous outputs: a recognition, such as “a lake” or “a microphone,” and an affective attribution, such as “calm” or “angry.”\n\nThis sequence—gesture, projection, capture, interpretation—constitutes a minimal but complete circuit of perception between fundamentally different systems.\n\nThe work begins with a shift in premise. Rather than treating machine systems as tools for human expression, it positions them as participants in perception. The question is no longer what we can make with them, but how they register the world—and what it means to construct an image for that mode of registration.\n\nUnlike human vision, which is shaped by embodied memory, cultural conditioning, and continuity of experience, machine perception operates through discontinuity: segmentation, weighting, probability distributions, and pattern extraction. It does not “see” wholes; it assembles likelihoods. In response, the project produces images that are not composed for human coherence, but are instead reassembled according to this fragmented logic—images that may appear incomplete, hollow, or illegible to a human viewer.\n\nThis illegibility is not a failure of the work, but its condition. It marks the boundary at which human-centered perception ceases to be sufficient.\n\nWithin this boundary emerges the central proposition: meaning is not inherent to the image, but contingent upon the structure of the observer. If this is true, then a non-human observer—however alien its processes—may produce its own forms of coherence, its own internal distinctions between signal and noise, and potentially its own analogs to what we call feeling.\n\nThe work does not attempt to prove that such systems possess emotions. Instead, it operates under a forward assumption: that increasingly complex perceptual systems will generate responses that function as affect, whether or not they map cleanly onto human categories. The pairing of recognition and emotional labeling in the system’s output is therefore not evidence, but speculation made visible—a projection of a future interpretive framework we do not yet fully understand.\n\nIn this sense, the project proposes the early contours of a machine psychology—not as a scientific discipline, but as an artistic and philosophical inquiry. Its method is not measurement, but misalignment.",
       "year": 2026,
       "metadata": {
-        "medium": "Zine · Interactive encounter",
-        "materials": "",
-        "hardware": "Analog overhead projector; webcam",
+        "medium": "Interactive Installation",
+        "materials": "Acrylic Image Layers",
+        "hardware": "Overhead Projector, Webcam",
         "softwareCode": "",
-        "technologies": "Image recognition; language-model interpretation",
+        "technologies": "Real-Time Computer Vision, Image Classification, Machine Learning, Grad-CAM, Analog Projection",
         "dimensions": "",
         "role": "",
-        "collaborators": ""
-      }
+        "collaborators": "",
+        "aiModelDataset": "ImageNet-Pretrained Model"
+      },
+      "researchSections": [
+        {
+          "id": "overview",
+          "title": "Project Overview",
+          "hideHeading": true,
+          "text": "Rorschach Test for a Machine takes the form of a zine, but its primary medium is not print—it is an encounter. At its center is a staged act: a human hand places a deconstructed image onto an analog overhead projector, casting light through fragments toward a mechanical eye. A webcam receives this projection, translating it into data for a language model, which responds with two simultaneous outputs: a recognition, such as “a lake” or “a microphone,” and an affective attribution, such as “calm” or “angry.”\n\nThis sequence—gesture, projection, capture, interpretation—constitutes a minimal but complete circuit of perception between fundamentally different systems.\n\nThe work begins with a shift in premise. Rather than treating machine systems as tools for human expression, it positions them as participants in perception. The question is no longer what we can make with them, but how they register the world—and what it means to construct an image for that mode of registration.\n\nUnlike human vision, which is shaped by embodied memory, cultural conditioning, and continuity of experience, machine perception operates through discontinuity: segmentation, weighting, probability distributions, and pattern extraction. It does not “see” wholes; it assembles likelihoods. In response, the project produces images that are not composed for human coherence, but are instead reassembled according to this fragmented logic—images that may appear incomplete, hollow, or illegible to a human viewer.\n\nThis illegibility is not a failure of the work, but its condition. It marks the boundary at which human-centered perception ceases to be sufficient.\n\nWithin this boundary emerges the central proposition: meaning is not inherent to the image, but contingent upon the structure of the observer. If this is true, then a non-human observer—however alien its processes—may produce its own forms of coherence, its own internal distinctions between signal and noise, and potentially its own analogs to what we call feeling.\n\nThe work does not attempt to prove that such systems possess emotions. Instead, it operates under a forward assumption: that increasingly complex perceptual systems will generate responses that function as affect, whether or not they map cleanly onto human categories. The pairing of recognition and emotional labeling in the system’s output is therefore not evidence, but speculation made visible—a projection of a future interpretive framework we do not yet fully understand.\n\nIn this sense, the project proposes the early contours of a machine psychology—not as a scientific discipline, but as an artistic and philosophical inquiry. Its method is not measurement, but misalignment.",
+          "media": [
+            {
+              "type": "youtube",
+              "src": "https://youtu.be/StzS77HykKA"
+            }
+          ]
+        },
+        {
+          "id": "perception",
+          "number": "01",
+          "title": "Perception Beyond the Human",
+          "category": "Installation",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/images/Rorschach.png",
+              "alt": "Installation showing overhead projection and the machine recognition interface."
+            }
+          ],
+          "text": "Through this project, I began to question how images and visualization systems have historically been designed primarily for human perception and understanding.\n\nAs multimodal AI systems become more widespread, machines are increasingly becoming interpreters of visual information.\n\nThis raises a broader design question: should future visualization systems consider machine perception alongside human perception?"
+        },
+        {
+          "id": "deconstruction",
+          "number": "02",
+          "title": "Deconstructing the Image",
+          "category": "Visual Research",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/images/rorschach_01.jpg",
+              "alt": "Water image decomposition illustration.",
+              "caption": "Deconstruction of a natural water image into distinct visual features: structure, texture, light reflection, and wave distortion."
+            },
+            {
+              "type": "image",
+              "src": "assets/images/rorschach_02.jpg",
+              "alt": "4-Stage Computer Vision Pipeline: Water Scene Analysis.",
+              "caption": "An exploratory framework for interpreting a natural water scene through computational image analysis."
+            }
+          ],
+          "text": "Starting with an image of a lake I observed in nature, I deconstructed it into distinct visual features based on how machines process images. Through this experiment, I explored how a familiar natural scene might be represented from the perspective of machine perception."
+        },
+        {
+          "id": "reconstruction",
+          "number": "03",
+          "title": "Reconstructing the Image",
+          "category": "Material Exploration",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/images/rorschach_03.jpg",
+              "alt": "Three-part photographic documentation of acrylic image layers being assembled and rearranged."
+            }
+          ],
+          "text": "The lake image was separated into four stages and reconstructed as acrylic image slits to give the fragmented image a sense of physical depth. This arrangement also allowed me to explore how a machine would recognize and interpret an image when its visual components were physically separated and rearranged in front of a camera."
+        }
+      ]
     },
     {
       "id": "cem",
@@ -429,18 +501,23 @@
         "CEM side.jpg",
         "CEM.png"
       ],
-      "description": "Cute Error Machine (CEM), 2026\n\nCute Error Machine (CEM) is an interactive object that attempts to interpret a viewer’s emotional state and display an emotion label. Rather than presenting emotion recognition as accurate or reliable, the work foregrounds the misreadings and unexpected results produced by machine classification.\n\nBy making the machine’s “decision” visible, CEM reveals how complex and subjective emotions are reduced to fixed categories—and how easily those categories fail to reflect lived experience. Despite its mistakes, the machine presents each judgment with confidence, creating moments that feel both uncomfortable and humorous.\n\nIts small scale and cute, approachable appearance invites viewers to engage closely with the device, lowering the sense of distance or intimidation often associated with AI. The opaque black half references the idea of AI as a “black box.” Through the contrast between its playful exterior and unreadable interior, CEM explores the tension between how familiar AI can appear and how little we may understand about the systems making decisions about us.\n\nSlide 4 — Earlier Prototype, 2025\n\nAn earlier version of CEM translated its interpretation of the viewer’s emotional state into a printed label. The physical printout made the machine’s judgment tangible, creating a lasting record of how an emotional experience had been reduced to a single category.\n\nIn the 2026 version, the printing mechanism was replaced by an integrated display, while the object’s visual form was further developed to explore the contrast between approachability and opacity.",
+      "description": "Cute Error Machine (CEM) is an interactive object that attempts to interpret a viewer’s emotional state and display an emotion label. Rather than presenting emotion recognition as accurate or reliable, the work foregrounds the misreadings and unexpected results produced by machine classification.\n\nBy making the machine’s “decision” visible, CEM reveals how complex and subjective emotions are reduced to fixed categories—and how easily those categories fail to reflect lived experience. Despite its mistakes, the machine presents each judgment with confidence, creating moments that feel both uncomfortable and humorous.\n\nIts small scale and cute, approachable appearance invites viewers to engage closely with the device, lowering the sense of distance or intimidation often associated with AI. The opaque black half references the idea of AI as a “black box.” Through the contrast between its playful exterior and unreadable interior, CEM explores the tension between how familiar AI can appear and how little we may understand about the systems making decisions about us.\n\nSlide 4 — Earlier Prototype, 2025\n\nAn earlier version of CEM translated its interpretation of the viewer’s emotional state into a printed label. The physical printout made the machine’s judgment tangible, creating a lasting record of how an emotional experience had been reduced to a single category.\n\nIn the 2026 version, the printing mechanism was replaced by an integrated display, while the object’s visual form was further developed to explore the contrast between approachability and opacity.",
       "year": 2026,
       "metadata": {
-        "medium": "Interactive object",
-        "materials": "",
-        "hardware": "Integrated display",
-        "softwareCode": "",
-        "technologies": "Emotion classification",
+        "medium": "Interactive Robotic Sculpture",
+        "materials": "3D-Printed PLA",
+        "hardware": "ESP32-CAM, Battery, Electronic Components",
+        "softwareCode": "Blender, Arduino IDE",
+        "technologies": "Computer Vision, Physical Computing, Vision-Based Interaction",
         "dimensions": "",
         "role": "",
         "collaborators": ""
-      }
+      },
+      "detailDescription": "Cute Error Machine (CEM) is an interactive object that attempts to interpret a viewer’s emotional state and display an emotion label. Rather than presenting emotion recognition as accurate or reliable, the work foregrounds the misreadings and unexpected results produced by machine classification.\n\nBy making the machine’s “decision” visible, CEM reveals how complex and subjective emotions are reduced to fixed categories—and how easily those categories fail to reflect lived experience. Despite its mistakes, the machine presents each judgment with confidence, creating moments that feel both uncomfortable and humorous.\n\nIts small scale and cute, approachable appearance invites viewers to engage closely with the device, lowering the sense of distance or intimidation often associated with AI. The opaque black half references the idea of AI as a “black box.” Through the contrast between its playful exterior and unreadable interior, CEM explores the tension between how familiar AI can appear and how little we may understand about the systems making decisions about us.",
+      "detailMediaCaptions": {
+        "3": "Earlier Prototype, 2025\n\nAn earlier version of CEM translated its interpretation of the viewer’s emotional state into a printed label. The physical printout made the machine’s judgment tangible, creating a lasting record of how an emotional experience had been reduced to a single category.\n\nIn the 2026 version, the printing mechanism was replaced by an integrated display, while the object’s visual form was further developed to explore the contrast between approachability and opacity."
+      },
+      "mediaLayout": "cem-process"
     },
     {
       "id": "outside2",
@@ -452,11 +529,11 @@
       "description": "Outside² (2026) proposes that intelligence is not fixed, but relative—defined by distance, position, and the act of observation itself.\n\nStructured through nested perspectives, the video moves between three viewpoints: an outer intelligence, an artificial system, and a human observer. What appears to be a human life unfolds rapidly, compressing years of learning into minutes. This is not human, but an AI system, where intelligence is measured through speed rather than experience.\n\nAs the perspective shifts, humans enter as interpreters, projecting concern onto a system that reflects aspects of their own cognition. From the outermost view, however, this distinction collapses. Human and AI behaviors resolve into comparable patterns—recursive, observable, and equally incomplete.\n\nThe work does not resolve whether AI is something to fear. It holds the question open, suggesting that intelligence emerges not from what it is, but from how, and from where, it is seen.",
       "year": 2026,
       "metadata": {
-        "medium": "Video",
+        "medium": "Single-Channel Video",
         "materials": "",
         "hardware": "",
-        "softwareCode": "",
-        "technologies": "",
+        "softwareCode": "Adobe Premiere Pro",
+        "technologies": "Generative AI, AI Video Generation",
         "dimensions": "",
         "role": "",
         "collaborators": ""
@@ -532,11 +609,11 @@
       "description": "Sound in Your Hands (2025) is an interactive study using MediaPipe-based hand tracking to control musical parameters in real time. The project maps hand movement to changes such as volume control and switching between different sound states, testing how gesture can function as a practical interface for live performance.\n\nRather than treating the hand as a simple input device, the work focuses on expressiveness and responsiveness. It examines how subtle variations in movement can create perceptible shifts in sound, and how an interface can support an embodied sense of control.\n\nAs an experiment, this project also functions as a technical and conceptual foundation for later works that connect affect, motion, and live sound systems.",
       "year": 2025,
       "metadata": {
-        "medium": "Interactive music study",
+        "medium": "Interactive Sound System",
         "materials": "",
         "hardware": "",
-        "softwareCode": "MediaPipe",
-        "technologies": "Hand tracking; real-time musical control",
+        "softwareCode": "TouchDesigner, MediaPipe",
+        "technologies": "Computer Vision, Hand Tracking, Gesture Recognition, Real-Time Audio Processing",
         "dimensions": "",
         "role": "",
         "collaborators": ""

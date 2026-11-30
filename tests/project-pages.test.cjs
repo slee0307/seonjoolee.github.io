@@ -149,8 +149,8 @@ test('research projects render provided media and hide empty credits', () => {
       assert.ok(article.querySelectorAll('div').some(el=>el.className==='full-project-media'));
       assert.equal(article.querySelectorAll('img').length,hasVideo ? 8 : 2);
       assert.equal(article.querySelectorAll('video').length,1);
-      assert.deepEqual(article.querySelectorAll('aside')[0].querySelectorAll('dt').map(el=>el.textContent),hasVideo ? ['Program','Collaborating Institutions','Medium','Hardware','Software','Role'] : ['Program','Collaborating Institutions','Medium','Software','Role']);
-      assert.deepEqual(article.querySelectorAll('aside')[0].querySelectorAll('dd').map(el=>el.textContent),hasVideo ? ['Data to Discovery (D2D)','ArtCenter College of Design · Caltech · NASA','Virtual Reality, Multisensory Interface','ESP32, Pressure Sensors (FSR), Piezo Sensor, VR Headset','Unity, Arduino','Art Fellow — Research, Interaction Design, Sonification, Data Visualization'] : ['Data to Discovery (D2D)','ArtCenter College of Design · Caltech · NASA','Interactive Data Visualization','HTML · CSS · JavaScript','Art Fellow — Research, Data Collection & Interactive Visualization']);
+      assert.deepEqual(article.querySelectorAll('aside')[0].querySelectorAll('dt').map(el=>el.textContent),hasVideo ? ['Program','Collaborating Institutions','Medium','Hardware','Software','Role'] : ['Program','Collaborating Institutions','Medium','Software','Technologies','Role']);
+      assert.deepEqual(article.querySelectorAll('aside')[0].querySelectorAll('dd').map(el=>el.textContent),hasVideo ? ['Data to Discovery (D2D)','ArtCenter College of Design · Caltech · NASA','Virtual Reality, Multisensory Interface','ESP32, Pressure Sensors (FSR), Piezo Sensor, VR Headset','Unity, Arduino','Art Fellow — Research, Interaction Design, Sonification, Data Visualization'] : ['Data to Discovery (D2D)','ArtCenter College of Design · Caltech · NASA','Interactive Data Visualization','HTML · CSS · JavaScript','3D Scanning, Particle Simulation, Interactive Data Visualization','Art Fellow — Research, Data Collection & Interactive Visualization']);
       assert.ok(article.children.find(el=>el.className==='project-pagination'));
     } finally { works.pop(); }
   }
@@ -304,4 +304,53 @@ test('full dataset viewer filters by actual values and controls column visibilit
  search.value='Embers';search.events.input();
  assert.equal(dataset.querySelectorAll('tbody')[0].children.length,1);
  assert.ok(dataset.querySelectorAll('p').some(p=>p.textContent.includes('3 records in dataset')));
+});
+
+
+test('CEM detail moves earlier prototype prose below the final image without changing card copy',()=>{
+ const project=require('../manifest.json').items.find(work=>work.id==='cem');
+ assert.ok(project.description.includes('Slide 4 — Earlier Prototype, 2025'));
+ const env=environment('https://example.com/?project=cem');
+ works.push({...project,src:'assets/videos/CEM.mp4'});
+ try {
+  router(env,{view:'spatial'});
+  const content=env.elements.get('projectContent');
+  const description=content.querySelectorAll('p').find(p=>p.className==='full-project-description');
+  assert.equal(description.textContent,project.detailDescription);
+  assert.ok(!description.textContent.includes('Slide 4'));
+  const gallery=content.querySelectorAll('div').find(n=>n['data-layout']==='cem-process');
+  const figures=gallery.querySelectorAll('figure');
+  assert.equal(figures.length,4);
+  assert.equal(figures[0].querySelectorAll('video').length,1);
+  assert.equal(figures[3].querySelectorAll('figcaption')[0].textContent,project.detailMediaCaptions['3']);
+  assert.ok(!project.detailMediaCaptions['3'].includes('Slide 4'));
+ } finally {works.pop();}
+});
+
+test('Rorschach keeps the complete overview before the video and all original images in order',()=>{
+ const project=require('../manifest.json').items.find(work=>work.id==='stzS77HykKA');
+ const env=environment('https://example.com/?project=stzS77HykKA');
+ works.push(project);
+ try {
+  router(env,{view:'spatial'});
+  const content=env.elements.get('projectContent');
+  const sections=content.querySelectorAll('section');
+  assert.equal(sections.length,4);
+  const overview=sections[0];
+  assert.equal(overview.querySelectorAll('p').find(p=>p.className==='research-text').textContent,project.description);
+  assert.equal(project.description.split('\n\n').length,8);
+  assert.equal(overview.querySelectorAll('aside').length,1);
+  assert.equal(overview.children[0].className,'project-description-section has-metadata');
+  assert.equal(overview.children[1].className,'full-project-media');
+  assert.equal(overview.querySelectorAll('iframe')[0].src,project.youtube);
+  assert.equal(content.querySelectorAll('iframe').length,1);
+  assert.deepEqual(content.querySelectorAll('h2').map(h=>[h.children[0].textContent,h.children[1].textContent]),[
+   ['01','Perception Beyond the Human'],['02','Deconstructing the Image'],['03','Reconstructing the Image']
+  ]);
+  assert.deepEqual(content.querySelectorAll('p').filter(p=>p.className==='research-category').map(p=>p.textContent),['Installation','Visual Research','Material Exploration']);
+  assert.deepEqual(content.querySelectorAll('img').map(img=>img.src),project.slides.map(src=>'assets/images/'+src));
+  assert.equal(sections[2].querySelectorAll('img').length,2);
+  assert.equal(content.querySelectorAll('p').filter(p=>p.className==='research-text').length,4);
+  assert.equal(sections[1].querySelectorAll('p').find(p=>p.className==='research-text').textContent,project.researchSections[1].text);
+ } finally {works.pop();}
 });

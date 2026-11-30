@@ -124,6 +124,7 @@
     const wrapper=el('div','project-research'); let placedMetadata=false;
     if (work.id === 'lunar_hud') wrapper.className+=' lunar-research';
     if (work.id === 'sensing_altadena') wrapper.className+=' altadena-research';
+    if (work.id === 'stzS77HykKA') wrapper.className+=' rorschach-research';
     for(const section of work.researchSections.filter(section => work.showEmptyResearchSections || hasContent({...section, useProjectMedia:section.useProjectMedia && primaryMedia.length > 0}))) {
       if(section.phaseLabel) wrapper.appendChild(el('p','research-phase',section.phaseLabel));
       const node=el('section','research-section');

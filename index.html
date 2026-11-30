@@ -379,6 +379,13 @@
     .project-image-heading { grid-column:1 / -1; margin:0; font-size:20px; font-weight:600; }
     .full-project-media[data-layout="paired-images"] figure:first-child { grid-column:1 / -1; margin-bottom:16px; }
     .full-project-media[data-layout="paired-images"] img { height:clamp(140px,30vw,360px); max-height:none; background:transparent; }
+    .full-project-media[data-layout="cem-process"] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:32px 16px; }
+    .full-project-media[data-layout="cem-process"] figure { min-width:0; margin:0; }
+    .full-project-media[data-layout="cem-process"] figure:first-child,
+    .full-project-media[data-layout="cem-process"] figure:last-child { grid-column:1 / -1; }
+    .full-project-media[data-layout="cem-process"] figure:nth-child(2) img,
+    .full-project-media[data-layout="cem-process"] figure:nth-child(3) img { height:clamp(180px,38vw,460px); object-fit:contain; background:transparent; }
+    #projectPage .full-project-media[data-layout="cem-process"] figcaption { max-width:760px; font-size:16px; color:rgba(234,234,234,.8); margin-top:24px; }
     .project-pagination { display:flex; flex-wrap:wrap; gap:24px 40px; justify-content:space-between; margin-top:64px; font-size:14px; }
     .project-pagination a { flex:1 1 220px; }
     .next-project { text-align:right; }
@@ -432,14 +439,16 @@
       #projectPage .research-section { margin:32px 0 56px; }
       #projectPage .research-section .project-metadata { order:-1; }
     }
-    /* Lunar research layout: scoped to this project's detail content. */
-    #projectPage :is(.lunar-research,.altadena-research) .research-section { margin:0 0 clamp(64px,8vw,112px); }
-    #projectPage :is(.lunar-research,.altadena-research) .research-category { font-size:14px; color:rgba(234,234,234,.5); margin:0 0 12px; }
-    #projectPage :is(.lunar-research,.altadena-research) .research-number { font-size:14px; }
-    #projectPage :is(.lunar-research,.altadena-research) .research-caption { font-size:14px; }
-    #projectPage :is(.lunar-research,.altadena-research) .full-project-media img { max-height:none; }
-    #projectPage :is(.lunar-research,.altadena-research) .full-project-media video { max-height:none; height:auto; }
-    #projectPage :is(.lunar-research,.altadena-research) .full-project-media figure { margin:0; }
+    /* Shared editorial spacing for the research detail pages. */
+    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research) .research-section { margin:0 0 clamp(64px,8vw,112px); }
+    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research) .research-category { font-size:14px; color:rgba(234,234,234,.5); margin:0 0 12px; }
+    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research) .research-number { font-size:14px; }
+    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research) .research-caption { font-size:14px; }
+    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research) .full-project-media img { max-height:none; }
+    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research) .full-project-media video { max-height:none; height:auto; }
+    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research) .full-project-media figure { margin:0; }
+    #projectPage .rorschach-research .full-project-media figure + figure { margin-top:32px; }
+    #projectPage .rorschach-research [aria-labelledby="research-deconstruction"] figcaption { text-align:center; }
     #projectPage .lunar-research .research-enlarge { display:block; width:100%; cursor:zoom-in; }
     #projectPage .lunar-research .research-enlarge:focus-visible { outline:2px solid currentColor; outline-offset:6px; }
     #projectPage .lunar-research [data-layout="prototype-pair"] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:800px; margin:auto; }
@@ -1051,6 +1060,8 @@ function openWork(card) {
           imageHeading: it.imageHeading || "",
           dateLabel: it.dateLabel || "",
           description: it.description || "",
+          detailDescription: it.detailDescription,
+          detailMediaCaptions: it.detailMediaCaptions || {},
           feature: it.feature || null,
           metadata: it.metadata || {},
           researchSections: Array.isArray(it.researchSections) ? it.researchSections : undefined,
