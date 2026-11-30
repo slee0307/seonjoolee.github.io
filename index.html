@@ -366,6 +366,7 @@
     #backToWorks { display:inline-block; margin:24px clamp(20px,5vw,80px); font-size:14px; }
     #projectContent { max-width:1120px; margin:24px auto 0; padding:0 clamp(20px,5vw,80px) 64px; animation:project-enter .25s ease-out; }
     #projectContent h1 { font-size:clamp(24px,4vw,42px); line-height:1.2; margin:0 0 12px; font-weight:600; overflow-wrap:anywhere; }
+    .full-project-subtitle { font-size:clamp(16px,2vw,20px); line-height:1.5; font-weight:600; margin:0 0 16px; }
     .full-project-year { color:rgba(234,234,234,.55); margin:0 0 28px; }
     .full-project-description { white-space:pre-line; max-width:760px; margin:28px 0 48px; color:rgba(234,234,234,.80); }
     .full-project-media figure { margin:0 0 40px; }
@@ -373,6 +374,11 @@
     .full-project-media iframe { display:block; border:0; width:100%; aspect-ratio:16/9; }
     .full-project-media iframe.full-project-pdf { height:80vh; aspect-ratio:auto; background:#f5f3ee; }
     .full-project-media figure > a { display:inline-block; margin-top:12px; font-size:14px; }
+    .full-project-media[data-layout="paired-images"] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+    .full-project-media[data-layout="paired-images"] figure { min-width:0; margin:0; }
+    .project-image-heading { grid-column:1 / -1; margin:0; font-size:20px; font-weight:600; }
+    .full-project-media[data-layout="paired-images"] figure:first-child { grid-column:1 / -1; margin-bottom:16px; }
+    .full-project-media[data-layout="paired-images"] img { height:clamp(140px,30vw,360px); max-height:none; background:transparent; }
     .project-pagination { display:flex; flex-wrap:wrap; gap:24px 40px; justify-content:space-between; margin-top:64px; font-size:14px; }
     .project-pagination a { flex:1 1 220px; }
     .next-project { text-align:right; }
@@ -426,6 +432,87 @@
       #projectPage .research-section { margin:32px 0 56px; }
       #projectPage .research-section .project-metadata { order:-1; }
     }
+    /* Lunar research layout: scoped to this project's detail content. */
+    #projectPage :is(.lunar-research,.altadena-research) .research-section { margin:0 0 clamp(64px,8vw,112px); }
+    #projectPage :is(.lunar-research,.altadena-research) .research-category { font-size:14px; color:rgba(234,234,234,.5); margin:0 0 12px; }
+    #projectPage :is(.lunar-research,.altadena-research) .research-number { font-size:14px; }
+    #projectPage :is(.lunar-research,.altadena-research) .research-caption { font-size:14px; }
+    #projectPage :is(.lunar-research,.altadena-research) .full-project-media img { max-height:none; }
+    #projectPage :is(.lunar-research,.altadena-research) .full-project-media video { max-height:none; height:auto; }
+    #projectPage :is(.lunar-research,.altadena-research) .full-project-media figure { margin:0; }
+    #projectPage .lunar-research .research-enlarge { display:block; width:100%; cursor:zoom-in; }
+    #projectPage .lunar-research .research-enlarge:focus-visible { outline:2px solid currentColor; outline-offset:6px; }
+    #projectPage .lunar-research [data-layout="prototype-pair"] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:800px; margin:auto; }
+    #projectPage .lunar-research [data-layout="prototype-pair"] img { width:100%; height:clamp(180px,36vw,420px); object-fit:contain; background:none; }
+    #projectPage .lunar-research [data-layout="prototype-pair"] figure:first-child img { object-position:right; }
+    #projectPage .lunar-research [data-layout="prototype-pair"] figure:last-child img { object-position:left; }
+    #projectPage .lunar-research .research-block { margin:32px 0; }
+    #projectPage .lunar-research .research-block h3 { margin-top:0; }
+    #projectPage .lunar-research .research-block.has-media { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:32px; align-items:start; }
+    #projectPage .lunar-research [aria-labelledby="research-environment"] .research-block.has-media { display:block; }
+    #projectPage .lunar-research [aria-labelledby="research-environment"] .research-block.has-media .full-project-media { margin-top:32px; }
+    #projectPage .lunar-research .paired-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+    #projectPage .lunar-research .paired-details > .research-block:first-child { grid-column:1 / -1; }
+    #projectPage .lunar-research .paired-details > .research-block:not(:first-child) { display:flex; flex-direction:column; min-width:0; }
+    #projectPage .lunar-research .paired-details > .research-block:not(:first-child) .full-project-media { margin-top:auto; padding-top:4px; }
+    #projectPage .lunar-research .paired-details > .research-block:not(:first-child) img { width:100%; height:clamp(180px,36vw,420px); object-fit:contain; background:none; }
+    #projectPage .lunar-research .lunar-system { max-width:760px; margin:24px auto 28px; }
+    #projectPage .lunar-research .lunar-system svg { display:block; width:100%; height:auto; font-family:inherit; user-select:text; }
+    #projectPage .lunar-research .flow-node, #projectPage .lunar-research .flow-line { fill:none; stroke:rgba(234,234,234,.4); stroke-width:1; vector-effect:non-scaling-stroke; }
+    #projectPage .lunar-research .flow-line { stroke-linejoin:round; }
+    #projectPage .lunar-research .flow-exploration { stroke-dasharray:5 5; }
+    #projectPage .lunar-research .flow-main { fill:#eaeaea; font-size:20px; font-weight:500; }
+    #projectPage .lunar-research .flow-secondary { fill:rgba(234,234,234,.6); font-size:16px; }
+    #projectPage .lunar-research .flow-category { fill:rgba(234,234,234,.5); font-size:13px; letter-spacing:1.6px; }
+    #projectPage .lunar-research .lunar-system-legend { display:flex; justify-content:center; flex-wrap:wrap; gap:8px 24px; margin-top:12px; color:rgba(234,234,234,.55); font-size:14px; }
+    #projectPage .lunar-research .lunar-system-legend > span { display:flex; gap:8px; align-items:center; }
+    #projectPage .lunar-research .lunar-system-legend i { display:block; width:24px; border-top:1px solid rgba(234,234,234,.4); }
+    #projectPage .lunar-research .lunar-system-legend i.exploration { border-top-style:dashed; }
+    #projectPage .lunar-research .lunar-mapping-group { margin:24px auto 32px; max-width:760px; }
+    #projectPage .lunar-research [aria-labelledby="research-prototyping"] .lunar-mapping-group { max-width:800px; }
+    #projectPage .lunar-research .lunar-mapping-heading { margin:0 0 8px; font-size:14px; font-weight:400; letter-spacing:.09em; color:rgba(234,234,234,.5); }
+    #projectPage .lunar-research .lunar-mappings { margin:0; }
+    #projectPage .lunar-research .lunar-mappings > div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); gap:16px; padding:16px 0; }
+    #projectPage .lunar-research .lunar-mappings > div + div { border-top:1px solid rgba(234,234,234,.12); }
+    #projectPage .lunar-research .lunar-mappings dt { font-weight:500; }
+    #projectPage .lunar-research .lunar-mappings dd { display:grid; grid-template-columns:auto minmax(0,1fr); gap:16px; margin:0; color:rgba(234,234,234,.7); }
+    #projectPage .lunar-research .mapping-arrow { color:rgba(234,234,234,.4); }
+    @media(max-width:600px) {
+      #projectPage .lunar-research .flow-main { font-size:26px; }
+      #projectPage .lunar-research .flow-secondary { font-size:24px; }
+      #projectPage .lunar-research .flow-category { font-size:22px; }
+      #projectPage .lunar-research .lunar-mappings dd { gap:10px; }
+    }
+    #projectPage .lunar-research .research-lightbox { box-sizing:border-box; width:min(1400px,96vw); max-width:96vw; max-height:94dvh; padding:20px; border:0; background:#0b0b16; color:#eaeaea; overflow:auto; }
+    #projectPage .lunar-research .research-lightbox::backdrop { background:rgba(0,0,0,.88); }
+    #projectPage .lunar-research .research-lightbox button { display:block; margin:0 0 16px auto; padding:8px; }
+    #projectPage .lunar-research .research-lightbox img { width:100%; height:auto; max-height:none; }
+    @media(max-width:700px) {
+      #projectPage .lunar-research .research-block.has-media { grid-template-columns:1fr; gap:16px; }
+      #projectPage .lunar-research [data-layout="prototype-pair"] { gap:12px; }
+    }
+    #projectPage .altadena-research .research-references { margin:32px 0; }
+    #projectPage .altadena-research .research-phase { margin:0 0 28px; color:rgba(234,234,234,.6); font-size:14px; font-weight:500; letter-spacing:.09em; text-transform:uppercase; }
+    #projectPage .altadena-research .research-concept { max-width:600px; margin:32px auto; }
+    #projectPage .altadena-research .research-concept h3 { margin:0 0 16px; }
+    #projectPage .altadena-research .research-concept svg { display:block; width:100%; height:auto; font-family:inherit; user-select:text; }
+    #projectPage .altadena-research .concept-node, #projectPage .altadena-research .concept-line { fill:none; stroke:rgba(234,234,234,.4); stroke-width:1; vector-effect:non-scaling-stroke; }
+    #projectPage .altadena-research .concept-line { stroke-linejoin:round; }
+    #projectPage .altadena-research .concept-main { fill:#eaeaea; font-size:22px; font-weight:500; }
+    #projectPage .altadena-research .concept-secondary { fill:rgba(234,234,234,.6); font-size:18px; }
+    @media(max-width:600px) {
+      #projectPage .altadena-research .concept-main { font-size:28px; }
+      #projectPage .altadena-research .concept-secondary { font-size:24px; }
+    }
+    #projectPage .altadena-research .research-references > div { margin:24px 0; }
+    #projectPage .altadena-research .research-references .research-category { text-transform:uppercase; letter-spacing:.08em; }
+    #projectPage .altadena-research .research-references .research-text { margin-bottom:8px; }
+    #projectPage .altadena-research .research-table-scroll { max-height:640px; }
+    #projectPage .altadena-research .research-visualization-activated[data-active="false"] iframe { pointer-events:none; }
+    #projectPage .altadena-research .research-visualization-activated iframe { height:clamp(420px,75dvh,900px); width:100%; }
+    #projectPage .altadena-research .research-table-controls button:focus-visible { outline:2px solid currentColor; outline-offset:5px; }
+    #projectPage .altadena-research [aria-labelledby="research-field-research"] .full-project-media { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:800px; margin:0 auto; }
+    #projectPage .altadena-research [aria-labelledby="research-field-research"] .full-project-media img { width:100%; height:clamp(180px,36vw,420px); object-fit:contain; background:none; }
   </style>
 </head>
 
@@ -958,6 +1045,11 @@ function openWork(card) {
           status: it.status || "",
           type: isImage ? "image" : type === "pdf" ? "pdf" : type === "project" ? "project" : "video",
           title: it.title || it.id,
+          subtitle: it.subtitle || "",
+          mediaCaption: it.mediaCaption || "",
+          mediaLayout: it.mediaLayout || "",
+          imageHeading: it.imageHeading || "",
+          dateLabel: it.dateLabel || "",
           description: it.description || "",
           feature: it.feature || null,
           metadata: it.metadata || {},
@@ -1097,6 +1189,8 @@ for (const featuredId of featuredIds.slice().reverse()) {
       }
 
       function frontPos(index){
+        // Exchange Sam and CEM with Second Loop in the spatial view.
+        index = ({ 2: 10, 10: 2 })[index] ?? index;
         if (index === 10) return new THREE.Vector3(-5, 6, FRONT_Z - 3);
         // Keep the Map study in the opening gallery without moving the newer iCloud cards.
         if (index === 11) return new THREE.Vector3(17, 6, FRONT_Z - 3);

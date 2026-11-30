@@ -28,10 +28,12 @@ function environment(href = 'https://example.com/') {
     querySelectorAll(tag) { return this.children.flatMap(el => [...(el.tag===tag ? [el] : []), ...el.querySelectorAll(tag)]); }
     focus() {}
     pause() { this.paused=true; }
+    showModal() { this.open=true; }
+    close() { this.open=false; }
   }
   for (const id of ['projectPage','projectContent','backToWorks']) elements.set(id,new Element('div'));
   elements.get('projectPage').appendChild(elements.get('projectContent'));
-  global.document={title:'Portfolio',getElementById:id=>elements.get(id),createElement:tag=>new Element(tag)};
+  global.document={title:'Portfolio',getElementById:id=>elements.get(id),createElement:tag=>new Element(tag),createElementNS:(namespace,tag)=>new Element(tag)};
   global.location={href};
   const entries=[{url:href,state:null}]; let cursor=0;
   const events={};
@@ -130,22 +132,25 @@ test('research projects render provided media and hide empty credits', () => {
   for(const project of projects) {
     assert.equal(project.year,2026);
     assert.equal(project.status,'ongoing');
-    assert.equal(project.metadata.role,'Art Fellow');
-    assert.equal(project.description,'');
+    assert.equal(project.metadata.role,project.id === 'lunar_hud' ? 'Art Fellow — Research, Interaction Design, Sonification, Data Visualization' : 'Art Fellow — Research, Data Collection & Interactive Visualization');
     const normalized = {...project, src:project.file ? `assets/${project.type === 'image' ? 'images' : 'videos'}/${project.file}` : ''};
     const hasVideo = project.id === 'lunar_hud';
-    assert.deepEqual(mediaFor(normalized,()=>false),hasVideo ? [{type:'video',src:'assets/videos/HUD.mp4'}] : [{type:'image',src:'assets/images/fire.png'}]);
+    assert.deepEqual(mediaFor(normalized,()=>false),hasVideo ? [{type:'video',src:'assets/videos/HUD.mp4'},{type:'image',src:'Sensor1.png'},{type:'image',src:'Sensor2.png'}] : [{type:'image',src:'assets/images/fire.png'}]);
     works.push(normalized);
     try {
       const env=environment(`https://example.com/?project=${project.id}`);
       router(env,{view:'spatial'});
       const article=env.elements.get('projectContent').children[0];
+      if (hasVideo) {
+        assert.equal(article.children[0].textContent,'Sensing the Lunar Ground');
+        assert.equal(article.querySelectorAll('p').find(el=>el.className==='research-text').textContent,project.description);
+      }
       assert.equal(article.children.find(el=>el.className==='full-project-year').textContent,'2026–Present · Ongoing Project');
       assert.ok(article.querySelectorAll('div').some(el=>el.className==='full-project-media'));
-      assert.equal(article.querySelectorAll('img').length,hasVideo ? 0 : 1);
-      assert.equal(article.querySelectorAll('video').length,hasVideo ? 1 : 0);
-      assert.deepEqual(article.querySelectorAll('dt').map(el=>el.textContent),hasVideo ? ['Medium','Hardware','Software','Role'] : ['Role']);
-      assert.deepEqual(article.querySelectorAll('dd').map(el=>el.textContent),hasVideo ? ['Virtual Reality, Multisensory Interface','ESP32, Pressure Sensors (FSR), Piezo Sensor, VR Headset','Unity, Arduino','Art Fellow'] : ['Art Fellow']);
+      assert.equal(article.querySelectorAll('img').length,hasVideo ? 8 : 2);
+      assert.equal(article.querySelectorAll('video').length,1);
+      assert.deepEqual(article.querySelectorAll('aside')[0].querySelectorAll('dt').map(el=>el.textContent),hasVideo ? ['Program','Collaborating Institutions','Medium','Hardware','Software','Role'] : ['Program','Collaborating Institutions','Medium','Software','Role']);
+      assert.deepEqual(article.querySelectorAll('aside')[0].querySelectorAll('dd').map(el=>el.textContent),hasVideo ? ['Data to Discovery (D2D)','ArtCenter College of Design · Caltech · NASA','Virtual Reality, Multisensory Interface','ESP32, Pressure Sensors (FSR), Piezo Sensor, VR Headset','Unity, Arduino','Art Fellow — Research, Interaction Design, Sonification, Data Visualization'] : ['Data to Discovery (D2D)','ArtCenter College of Design · Caltech · NASA','Interactive Data Visualization','HTML · CSS · JavaScript','Art Fellow — Research, Data Collection & Interactive Visualization']);
       assert.ok(article.children.find(el=>el.className==='project-pagination'));
     } finally { works.pop(); }
   }
@@ -155,19 +160,51 @@ test('research projects render provided media and hide empty credits', () => {
   assert.deepEqual(metadata.querySelectorAll('dt').map(el=>el.textContent),['Role','Organization','Collaborators']);
 });
 
-test('Sensing research sections show draft headings and keep the supplied image and metadata',()=>{
+test('Sensing Altadena shows populated research sections and preserves media and metadata',()=>{
  const project=require('../manifest.json').items.find(work=>work.id==='sensing_altadena');
- assert.equal(project.researchSections.length,6);
+ assert.equal(project.researchSections.length,7);
  const env=environment('https://example.com/?project=sensing_altadena');
  works.push({...project,src:'assets/images/fire.png'});
  try {
   router(env,{view:'spatial'});
   const content=env.elements.get('projectContent');
   assert.equal(content.querySelectorAll('section').length,6);
-  assert.equal(content.querySelectorAll('h2')[0].children[1].textContent,'Project Overview');
-  assert.equal(content.querySelectorAll('img')[0].src,'assets/images/fire.png');
+  assert.equal(content.querySelectorAll('h2').length,4);
+  assert.ok(content.querySelectorAll('h2').every(heading=>heading.children[1].textContent!=='Project Overview'));
+  assert.equal(content.querySelectorAll('p').find(node=>node.className==='research-text').textContent,project.researchSections[0].text);
+  assert.equal(content.querySelectorAll('img')[0].src,'assets/images/scientist.jpg');
   assert.equal(content.querySelectorAll('aside').length,1);
-  assert.equal(content.querySelectorAll('iframe').length,0);
+  assert.equal(content.querySelectorAll('iframe').length,1);
+  assert.equal(content.querySelectorAll('iframe')[0].src,'https://sensing-altadena.netlify.app/');
+  const sections=content.querySelectorAll('section');
+  assert.deepEqual(content.querySelectorAll('p').filter(p=>p.className==='research-phase').map(p=>p.textContent),['Current Research','Early Research & Development']);
+  assert.deepEqual(content.querySelectorAll('h2').map(h=>h.children[0].textContent),['01','02','03','04']);
+  assert.equal(sections[2].querySelectorAll('a').find(a=>a.textContent==='View Full Dataset').href,'altadena-dataset.html');
+  const field=sections[3];
+  const concept=field.querySelectorAll('svg')[0];
+  assert.equal(concept.querySelectorAll('rect').length,3);
+  assert.equal(concept.querySelectorAll('path').length,2);
+  assert.deepEqual(concept.querySelectorAll('text').filter(t=>t.class==='concept-main').map(t=>t.textContent),['Resident','Proposed Application','Interactive Inspection']);
+  assert.ok(field.querySelectorAll('figcaption').some(c=>c.textContent==='Proposed application concept — early research stage.'));
+  assert.deepEqual(field.querySelectorAll('img').map(img=>img.src),['assets/images/scientist.jpg','assets/images/fire_field.png']);
+  assert.equal(sections[4].querySelectorAll('video')[0].src,'assets/videos/Fire_scanning.mp4');
+  assert.ok(sections[4].querySelectorAll('a').some(a=>a.textContent==='Read Paper'));
+  assert.ok(sections[4].querySelectorAll('a').some(a=>a.textContent==='Read Preprint'));
+  const featured=sections[1];
+  const frame=featured.querySelectorAll('iframe')[0];
+  assert.equal(sections[0].querySelectorAll('aside').length,1);
+  assert.equal(sections[3].querySelectorAll('iframe').length,0);
+  assert.equal(featured.querySelectorAll('p').find(p=>p.className==='research-category').textContent,'Current Prototype');
+  assert.ok(featured.querySelectorAll('p').some(p=>p.textContent==='Current interactive visualization, 2026.'));
+  const toggle=featured.querySelectorAll('button').find(b=>b.textContent==='Interact with visualization');
+  assert.equal(frame.inert,true);assert.equal(frame.tabIndex,-1);
+  toggle.events.click();assert.equal(frame.inert,false);assert.equal(frame.tabIndex,0);
+  toggle.events.click();assert.equal(frame.inert,true);assert.equal(toggle['aria-pressed'],'false');
+  assert.equal(content.querySelectorAll('a').filter(a=>a.textContent==='Launch Interactive Visualization ↗').length,1);
+  assert.equal(project.researchSections[0].text.split('\n\n').length,3);
+
+  assert.deepEqual(content.querySelectorAll('h2').map(h=>h.children[1].textContent),['Human Sensors','Observing the Aftermath','Scanning the Invisible','From Physical Traces to Human Observations']);
+  assert.equal(content.querySelectorAll('a').find(a=>a.textContent==='Launch Interactive Visualization ↗').href,'https://sensing-altadena.netlify.app/');
   assert.equal(content.querySelectorAll('table').length,0);
  } finally {works.pop();}
 });
@@ -205,4 +242,66 @@ test('research renders captions and visualization fallback only when provided',(
  assert.equal(result.querySelectorAll('iframe')[0].src,'assets/visualizations/research.html');
  assert.equal(result.querySelectorAll('a')[0].textContent,'Open visualization ↗');
  assert.equal(result.querySelectorAll('p')[0].textContent,'Provided caption');
+});
+
+
+test('lunar research preserves overview, media order, mappings and enlarged presentations',()=>{
+ const project=require('../manifest.json').items.find(work=>work.id==='lunar_hud');
+ const env=environment('https://example.com/?project=lunar_hud');
+ works.push({...project,src:'assets/videos/HUD.mp4'});
+ try {
+  router(env,{view:'spatial'});
+  const content=env.elements.get('projectContent');
+  const sections=content.querySelectorAll('section');
+  assert.equal(sections.length,6);
+  assert.deepEqual(content.querySelectorAll('h2').map(h=>h.children[1].textContent),[
+   'Ground Sensation & Balance','Sensing Through the Feet','From Physical Data to Sensory Experience','Virtual Environment & Interaction','Ongoing Research'
+  ]);
+  assert.equal(sections[0].querySelectorAll('aside').length,1);
+  assert.equal(sections[0].querySelectorAll('video')[0].src,'assets/videos/HUD.mp4');
+  assert.equal(sections[0].querySelectorAll('video')[0].controls,true);
+  assert.equal(content.querySelectorAll('video').length,1);
+  const prototype=sections[2].querySelectorAll('div').find(n=>n['data-layout']==='prototype-pair');
+  assert.deepEqual(prototype.querySelectorAll('img').map(n=>n.src),['assets/images/Sensor1.png','assets/images/Sensor2.png']);
+  assert.equal(sections[2].querySelectorAll('dt').length,3);
+  assert.equal(sections[3].querySelectorAll('dt').length,2);
+  const diagram=sections[3].querySelectorAll('svg')[0];
+  assert.equal(diagram.viewBox,'0 0 600 480');
+  assert.equal(diagram.querySelectorAll('rect').length,5);
+  assert.equal(diagram.querySelectorAll('rect').filter(n=>n.class.includes('flow-exploration')).length,1);
+  assert.equal(diagram.querySelectorAll('path').filter(n=>n.class.includes('flow-exploration')).length,1);
+  assert.ok(diagram.querySelectorAll('text').some(n=>n.textContent==='Under Exploration'));
+  assert.deepEqual(sections[2].querySelectorAll('dd').map(n=>n.children[1].textContent),['Footstep Timing','Weight Transfer','Impact Intensity & Sound Texture']);
+  assert.deepEqual(sections[3].querySelectorAll('dd').map(n=>n.children[1].textContent),['Sound Volume','Sound Pitch']);
+  assert.equal(sections[2].querySelectorAll('h3')[0].textContent,'SENSOR FUNCTIONS');
+  assert.equal(sections[3].querySelectorAll('h3')[0].textContent,'SENSORY MAPPING');
+  assert.ok(sections[3].querySelectorAll('dd').every(n=>n.children[0].textContent==='→'));
+  for(const section of [sections[1],sections[4]]) {
+   const trigger=section.querySelectorAll('button').find(n=>n.className==='research-enlarge');
+   const dialog=section.querySelectorAll('dialog')[0];
+   trigger.events.click(); assert.equal(dialog.open,true);
+   dialog.querySelectorAll('button')[0].events.click(); assert.equal(dialog.open,false);
+  }
+  assert.equal(sections[1].querySelectorAll('figcaption')[0].textContent,'Initial research presentation, 2026.');
+ } finally {works.pop();}
+});
+
+
+test('full dataset viewer filters by actual values and controls column visibility',()=>{
+ environment();
+ const {tableFor}=require('../project-research.js');
+ const dataset=tableFor({columns:['Sense','Observation'],rows:[['Sight','Smoke'],['Smell','Ash'],['Sight','Embers']],fullViewer:true,pageSize:10},'Test observations');
+ const selects=dataset.querySelectorAll('select');
+ selects[0].value='0';selects[0].events.change();
+ assert.deepEqual(selects[1].children.map(option=>option.textContent),['All values','Sight','Smell']);
+ selects[1].value=JSON.stringify('Sight');selects[1].events.change();
+ assert.equal(dataset.querySelectorAll('tbody')[0].children.length,2);
+ const checkboxes=dataset.querySelectorAll('input').filter(input=>input.type==='checkbox');
+ checkboxes[1].checked=false;checkboxes[1].events.change();
+ assert.equal(dataset.querySelectorAll('th')[1].hidden,true);
+ assert.ok(dataset.querySelectorAll('tbody')[0].children.every(row=>row.children[1].hidden));
+ const search=dataset.querySelectorAll('input').find(input=>input.type==='search');
+ search.value='Embers';search.events.input();
+ assert.equal(dataset.querySelectorAll('tbody')[0].children.length,1);
+ assert.ok(dataset.querySelectorAll('p').some(p=>p.textContent.includes('3 records in dataset')));
 });

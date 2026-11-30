@@ -2,6 +2,7 @@
 (function (root) {
   // Completed projects retain their existing year; ongoing projects share one label.
   function projectDateLabel(work) {
+    if (work.dateLabel) return work.dateLabel;
     const year = work.year ? String(work.year) : '';
     return work.status === 'ongoing'
       ? `${year ? year + '–Present · ' : ''}Ongoing Project`
@@ -34,6 +35,7 @@
   // Optional manifest metadata; unknown keys (including year) are not rendered.
   function metadataFor(work) {
     const fields = [
+      ['program', 'Program'], ['collaboratingInstitutions', 'Collaborating Institutions'],
       ['medium', 'Medium'], ['materials', 'Materials'], ['hardware', 'Hardware'],
       ['softwareCode', 'Software'], ['technologies', 'Technologies'],
       ['dimensions', 'Dimensions'], ['role', 'Role'], ['organization', 'Organization'], ['collaborators', 'Collaborators']
@@ -67,17 +69,46 @@
     url.hash = '';
     return url.pathname + url.search;
   }
-  function mediaGallery(slides, title, embed) {
+  function mediaGallery(slides, title, embed, layout, imageHeading) {
         const gallery = document.createElement('div');
         gallery.className = 'full-project-media';
+        if (layout) gallery.setAttribute('data-layout', layout);
         slides.forEach((slide, index) => {
+          if (imageHeading && index === 1) {
+            const heading = document.createElement('h2');
+            heading.className = 'project-image-heading';
+            heading.textContent = imageHeading;
+            gallery.appendChild(heading);
+          }
           const figure = document.createElement('figure');
           if (slide.type === 'image') {
             const image = document.createElement('img');
             image.src = slide.src;
             image.alt = slide.alt || `${title} — image ${index + 1}`;
             image.loading = 'lazy';
-            figure.appendChild(image);
+            if (slide.enlarge) {
+              const trigger = document.createElement('button');
+              trigger.type = 'button';
+              trigger.className = 'research-enlarge';
+              trigger.setAttribute('aria-label', `Enlarge ${image.alt}`);
+              trigger.appendChild(image);
+              const dialog = document.createElement('dialog');
+              dialog.className = 'research-lightbox';
+              dialog.setAttribute('aria-label', image.alt);
+              const close = document.createElement('button');
+              close.type = 'button';
+              close.textContent = 'Close (Esc)';
+              const enlarged = document.createElement('img');
+              enlarged.src = slide.src;
+              enlarged.alt = image.alt;
+              dialog.appendChild(close);
+              dialog.appendChild(enlarged);
+              trigger.addEventListener('click', () => dialog.showModal());
+              close.addEventListener('click', () => dialog.close());
+              dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+              figure.appendChild(trigger);
+              figure.appendChild(dialog);
+            } else figure.appendChild(image);
           } else if (slide.type === 'video') {
             const video = document.createElement('video');
             video.src = slide.src;
@@ -175,6 +206,12 @@
       article.appendChild(title);
       document.title = `${title.textContent} — Seonjoo Lee`;
       if (work) {
+        if (work.subtitle) {
+          const subtitle = document.createElement('p');
+          subtitle.className = 'full-project-subtitle';
+          subtitle.textContent = work.subtitle;
+          article.appendChild(subtitle);
+        }
         if (projectDateLabel(work)) {
           const year = document.createElement('p');
           year.className = 'full-project-year';
@@ -183,7 +220,7 @@
         }
         if (Array.isArray(work.researchSections)) {
           const research = typeof module !== 'undefined' && module.exports ? require('./project-research.js') : root.PortfolioResearch;
-          article.appendChild(research.render(work, metadataFor(work), (slides, title) => mediaGallery(slides, title, embed), media(work)));
+          article.appendChild(research.render(work, metadataFor(work), (slides, title, layout) => mediaGallery(slides, title, embed, layout), media(work)));
         } else {
         const description = document.createElement('p');
         description.className = 'full-project-description';
@@ -204,7 +241,15 @@
         section.appendChild(prose);
         article.appendChild(section);
         const slides = media(work);
-        if (slides.length) article.appendChild(mediaGallery(slides, work.title, embed));
+        if (slides.length) article.appendChild(mediaGallery(slides, work.title, embed, work.mediaLayout, work.imageHeading));
+        if (work.mediaCaption) {
+          const caption = document.createElement('p');
+          caption.className = 'full-project-description';
+          const emphasis = document.createElement('strong');
+          emphasis.textContent = work.mediaCaption;
+          caption.appendChild(emphasis);
+          article.appendChild(caption);
+        }
         }
         const nav = document.createElement('nav');
         nav.className = 'project-pagination';

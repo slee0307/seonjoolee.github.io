@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Human Sensors Dataset — Sensing Altadena</title>
+  <style>
+    * { box-sizing:border-box; }
+    body { margin:0; background:#0b0b16; color:#eaeaea; font:16px/1.65 system-ui,-apple-system,sans-serif; }
+    main { max-width:1440px; margin:auto; padding:32px clamp(20px,5vw,80px) 64px; }
+    h1 { font-size:clamp(26px,4vw,40px); font-weight:600; margin:32px 0 12px; }
+    a { color:inherit; text-underline-offset:4px; }
+    p { max-width:760px; }
+    .research-caption { color:rgba(234,234,234,.6); font-size:14px; }
+    input, select, button { font:inherit; color:inherit; background:transparent; }
+    button { cursor:pointer; border:0; padding:0; text-align:left; }
+    button:disabled { opacity:.4; cursor:default; }
+    input[type=search] { display:block; width:min(100%,420px); padding:10px 0; border:0; border-bottom:1px solid #686872; margin:24px 0; }
+    .dataset-filters { display:flex; flex-wrap:wrap; gap:24px; align-items:start; margin:24px 0; }
+    .dataset-filters > label { display:grid; gap:8px; max-width:100%; font-size:14px; }
+    select { max-width:320px; width:100%; padding:8px; border:1px solid #55555f; border-radius:3px; color-scheme:dark; }
+    .dataset-columns { font-size:14px; min-width:180px; }
+    .dataset-columns summary { cursor:pointer; padding:8px 0; }
+    .dataset-columns label { display:flex; gap:8px; align-items:center; margin:6px 0; }
+    .research-table-scroll { overflow:auto; max-height:65vh; margin-top:24px; }
+    table { width:100%; border-collapse:collapse; text-align:left; font-size:14px; }
+    caption { text-align:left; margin-bottom:12px; }
+    th, td { padding:12px 24px 12px 0; min-width:160px; max-width:380px; vertical-align:top; white-space:pre-line; overflow-wrap:anywhere; border-bottom:1px solid rgba(234,234,234,.12); }
+    th { position:sticky; top:0; background:#0b0b16; font-weight:500; }
+    th[aria-sort=ascending] button::after { content:' ↑'; }
+    th[aria-sort=descending] button::after { content:' ↓'; }
+    .research-table-controls { display:flex; gap:28px; margin:20px 0; }
+    :focus-visible { outline:2px solid #b0b0ba; outline-offset:4px; }
+  </style>
+</head>
+<body>
+  <main>
+    <a href="./?project=sensing_altadena">Back to Sensing Altadena</a>
+    <h1>Human Sensors</h1>
+    <p class="research-caption">Search observations, sort by a column heading, filter by values, or choose which columns to display.</p>
+    <div id="dataset" aria-live="polite">Loading dataset…</div>
+  </main>
+  <script src="project-research.js"></script>
+  <script src="altadena-dataset.js"></script>
+</body>
+</html>

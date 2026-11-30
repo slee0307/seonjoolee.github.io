@@ -20,13 +20,16 @@
     {
       "id": "lunar_hud",
       "type": "video",
-      "title": "Lunar HUD",
+      "title": "Sensing the Lunar Ground",
       "year": 2026,
       "status": "ongoing",
-      "description": "",
+      "description": "Developed as part of the D2D (Data to Discovery) program in collaboration with NASA scientists, Sensing the Lunar Ground explores how sound and haptic feedback might support astronauts’ perception and navigation on the lunar surface.\n\nOn the Moon, familiar sensory cues are limited or absent. Sound cannot travel through the lunar vacuum, while thick spacesuits and boots reduce the ability to feel the ground beneath the feet. These conditions can make it difficult for astronauts to perceive changes in terrain and movement in their surroundings.\n\nThis project investigates how artificial sound and haptic feedback might reintroduce some of these missing sensory cues, allowing astronauts to better understand their surroundings without relying entirely on visual information.\n\nAs an Art Fellow, I approach this challenge through sensory interaction, exploring how physical sensor data and lunar terrain information can be translated into sound and vibration. My focus is not simply on communicating hazards, but on exploring how data can become part of an embodied sensory experience.",
       "file": "HUD.mp4",
       "thumb": "HUD.png",
-      "slides": [],
+      "slides": [
+        "Sensor1.png",
+        "Sensor2.png"
+      ],
       "metadata": {
         "medium": "Virtual Reality, Multisensory Interface",
         "materials": "",
@@ -34,10 +37,163 @@
         "softwareCode": "Unity, Arduino",
         "technologies": "",
         "dimensions": "",
-        "role": "Art Fellow",
+        "role": "Art Fellow — Research, Interaction Design, Sonification, Data Visualization",
         "organization": "",
-        "collaborators": ""
-      }
+        "collaborators": "",
+        "program": "Data to Discovery (D2D)",
+        "collaboratingInstitutions": "ArtCenter College of Design · Caltech · NASA"
+      },
+      "subtitle": "Restoring Sensory Perception Through Sound and Haptic Feedback",
+      "researchSections": [
+        {
+          "id": "overview",
+          "title": "Project Overview",
+          "hideHeading": true,
+          "text": "Developed as part of the D2D (Data to Discovery) program in collaboration with NASA scientists, Sensing the Lunar Ground explores how sound and haptic feedback might support astronauts’ perception and navigation on the lunar surface.\n\nOn the Moon, familiar sensory cues are limited or absent. Sound cannot travel through the lunar vacuum, while thick spacesuits and boots reduce the ability to feel the ground beneath the feet. These conditions can make it difficult for astronauts to perceive changes in terrain and movement in their surroundings.\n\nThis project investigates how artificial sound and haptic feedback might reintroduce some of these missing sensory cues, allowing astronauts to better understand their surroundings without relying entirely on visual information.\n\nAs an Art Fellow, I approach this challenge through sensory interaction, exploring how physical sensor data and lunar terrain information can be translated into sound and vibration. My focus is not simply on communicating hazards, but on exploring how data can become part of an embodied sensory experience.",
+          "media": [
+            {
+              "type": "video",
+              "src": "assets/videos/HUD.mp4",
+              "caption": "Unity demonstration · current prototype"
+            }
+          ]
+        },
+        {
+          "id": "background",
+          "number": "01",
+          "category": "Research Background",
+          "title": "Ground Sensation & Balance",
+          "text": "The initial research began with an investigation into how astronauts maintain balance and perceive changes in terrain on the lunar surface. During Apollo 16, astronaut Charlie Duke lost his balance and fell while moving backward down a slope, illustrating the challenges of lunar mobility.\n\nReduced gravity, restricted movement in spacesuits, and changes in the body's center of mass create conditions that differ significantly from walking on Earth. Research into plantar sensation and vibrotactile feedback provided a starting point for exploring how sensory information might support balance and movement.\n\nThese observations led to two research questions:\n\nCan we sense terrain changes before falling?\n\nHow might texture, vibration, and sound communicate terrain information in an intuitive way?\n\nThe initial investigation explored different forms of sensory feedback, including short vibrations, continuous vibrations, and changes in sound texture, as possible ways of communicating physical interactions with the ground.",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/images/HUD1.jpeg",
+              "alt": "Initial research presentation: ground sensation, balance, and proposed haptic feedback.",
+              "caption": "Initial research presentation, 2026.",
+              "enlarge": true
+            }
+          ],
+          "emphasizedParagraphs": [
+            "Can we sense terrain changes before falling?",
+            "How might texture, vibration, and sound communicate terrain information in an intuitive way?"
+          ]
+        },
+        {
+          "id": "prototyping",
+          "number": "02",
+          "category": "Physical Prototyping",
+          "title": "Sensing Through the Feet",
+          "text": "Two pressure sensors and a piezoelectric vibration sensor attached to footwear measure changes in foot pressure, weight transfer, and landing impacts.",
+          "mediaLayout": "prototype-pair",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/images/Sensor1.png",
+              "alt": "Top view of the footwear prototype with pressure and piezoelectric sensors.",
+              "caption": "Footwear prototype with pressure sensors and a piezoelectric sensor.",
+              "enlarge": false
+            },
+            {
+              "type": "image",
+              "src": "assets/images/Sensor2.png",
+              "alt": "Angled view showing the forefoot sensor and wired electronics.",
+              "caption": "Forefoot sensor placement and wired electronics.",
+              "enlarge": false
+            }
+          ],
+          "mappings": [
+            {
+              "input": "Heel Pressure",
+              "output": "Footstep Timing"
+            },
+            {
+              "input": "Forefoot Pressure",
+              "output": "Weight Transfer"
+            },
+            {
+              "input": "Piezo Vibration",
+              "output": "Impact Intensity & Sound Texture"
+            }
+          ],
+          "mappingHeading": "SENSOR FUNCTIONS",
+          "mappingNote": "Prototype sensor mappings under exploration."
+        },
+        {
+          "id": "translation",
+          "number": "03",
+          "category": "Sensory Translation",
+          "title": "From Physical Data to Sensory Experience",
+          "text": "The sensor data is transmitted to Unity, where physical movements are translated into responsive footstep sounds. Pressure affects sound volume, while terrain information derived from NASA's lunar elevation data changes the pitch depending on whether the astronaut is moving uphill or downhill.",
+          "systemDiagram": true,
+          "mappings": [
+            {
+              "input": "Foot Pressure",
+              "output": "Sound Volume"
+            },
+            {
+              "input": "Terrain Slope",
+              "output": "Sound Pitch"
+            }
+          ],
+          "blocks": [
+            {
+              "title": "Current prototype & ongoing experiments",
+              "text": "The current prototype translates pressure and lunar elevation data into footstep sound. Haptic approaches and terrain-dependent sensor responses remain under exploration."
+            }
+          ],
+          "closingText": "Rather than treating sound simply as an alert, this project investigates how physical sensor data and digital environmental information can be translated into a new sensory experience.\n\nThe sensors read the body. The map reads the ground. Sound brings the two together.",
+          "mappingHeading": "SENSORY MAPPING"
+        },
+        {
+          "id": "environment",
+          "number": "04",
+          "title": "Virtual Environment & Interaction",
+          "blocks": [
+            {
+              "title": "Environmental sound & LTV awareness",
+              "text": "The project also introduces artificial environmental sounds. For example, the sound of an approaching Lunar Terrain Vehicle (LTV) provides an additional cue to its presence and movement, even though such sounds would not naturally travel through the lunar vacuum. These sounds are designed to support spatial awareness and help astronauts notice potential hazards beyond their immediate field of view.",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "assets/images/HUD2.jpeg",
+                  "alt": "Research presentation on environmental sound, LTV awareness, and proposed sonification approaches.",
+                  "caption": "Environmental sound research, 2026. Proposed sonification approaches; original references retained.",
+                  "enlarge": true
+                }
+              ]
+            },
+            {
+              "title": "Virtual landmarks",
+              "text": "The Unity environment also explores virtual landmarks, visual terrain cues, and VR haptic feedback. Virtual buildings serve as spatial references to help communicate distance.",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "assets/images/landmark.png",
+                  "alt": "Virtual landmarks"
+                }
+              ]
+            },
+            {
+              "title": "Visual terrain cues & VR haptic feedback",
+              "text": "Color-coded terrain indicators and controller vibrations provide warnings about sudden drops or obstacles.",
+              "media": [
+                {
+                  "type": "image",
+                  "src": "assets/images/colorterrain.png",
+                  "alt": "Visual terrain cues & VR haptic feedback"
+                }
+              ]
+            }
+          ],
+          "blocksLayout": "paired-details"
+        },
+        {
+          "id": "ongoing",
+          "number": "05",
+          "title": "Ongoing Research",
+          "text": "The next phase involves testing the wearable sensors on real slopes and different surfaces, including sand and gravel, to explore how foot pressure and impact patterns change across terrain conditions. These experiments will investigate whether changes in walking patterns can reveal additional information about the ground, and how sound might help astronauts perceive and respond to these changes."
+        }
+      ]
     },
     {
       "id": "sensing_altadena",
@@ -50,74 +206,151 @@
       "thumb": "Fire.png",
       "slides": [],
       "metadata": {
-        "medium": "",
+        "medium": "Interactive Data Visualization",
         "materials": "",
         "hardware": "",
-        "softwareCode": "",
+        "softwareCode": "HTML · CSS · JavaScript",
         "technologies": "",
         "dimensions": "",
-        "role": "Art Fellow",
+        "role": "Art Fellow — Research, Data Collection & Interactive Visualization",
         "organization": "",
-        "collaborators": ""
+        "collaborators": "",
+        "program": "Data to Discovery (D2D)",
+        "collaboratingInstitutions": "ArtCenter College of Design · Caltech · NASA"
       },
       "researchSections": [
         {
           "id": "overview",
-          "number": "01",
           "title": "Project Overview",
-          "text": "",
-          "media": [],
-          "useProjectMedia": true
+          "hideHeading": true,
+          "text": "Sensing Altadena is an ongoing interactive data visualization project developed in collaboration with Caltech scientists as part of the Data to Discovery (D2D) program. Focusing on the 2025 Eaton Fire in Los Angeles, the project explores the relationship between human sensory experiences and scientific measurements, examining how different forms of observation can contribute to a more layered understanding of environmental risk.\n\nThe visualization also incorporates scientific datasets, including air monitoring and environmental contamination measurements, to explore the relationship between what people could perceive and the environmental hazards they could not directly sense.\n\nRather than treating human experiences and scientific measurements as opposing forms of evidence, the project investigates how these different ways of observing might complement one another. As an ongoing exploration, it brings qualitative accounts and quantitative measurements together through interactive storytelling and spatial visualization.",
+          "useProjectMedia": false,
+          "media": []
         },
         {
-          "id": "approach",
-          "number": "02",
-          "title": "My Research Approach",
-          "text": "",
-          "media": []
+          "id": "current-prototype",
+          "category": "Current Prototype",
+          "title": "Current Interactive Visualization",
+          "hideHeading": true,
+          "visualization": {
+            "src": "https://sensing-altadena.netlify.app/",
+            "title": "Sensing Altadena — interactive visualization",
+            "linkLabel": "Launch Interactive Visualization ↗",
+            "caption": "Current interactive visualization, 2026.",
+            "activationRequired": true
+          },
+          "phaseLabel": "Current Research"
         },
         {
           "id": "human-sensors",
-          "number": "03",
-          "title": "Data Collection: Human Sensors",
-          "text": "",
-          "media": [],
+          "number": "01",
+          "category": "Data Collection",
+          "title": "Human Sensors",
+          "text": "For this project, I collected firsthand accounts from news reports, interviews, social media, and emergency-related records, mapping people's experiences onto the terrain of Altadena according to their reported times and locations. Through an interactive timeline, individual observations emerge and accumulate, revealing how people perceived the fire as it unfolded.",
           "dataset": {
-            "introduction": "",
-            "csv": "",
-            "fullDatasetUrl": "",
+            "csv": "assets/data/altadena_human_observations_public.csv",
+            "fullDatasetUrl": "altadena-dataset.html",
+            "pageSize": 10,
             "source": "",
-            "methodology": ""
+            "methodology": "",
+            "introduction": "120 records from publicly available sources. This public version excludes speaker names, coordinates, detailed locations, and research notes. Source links and confidence labels are retained; the records are not anonymous."
           }
         },
         {
-          "id": "methodology",
+          "id": "field-research",
+          "number": "02",
+          "category": "Field Research",
+          "title": "Observing the Aftermath",
+          "text": "During a field visit to a fire-affected residential property in Altadena, scientists emphasized the importance of contamination that remains invisible to the human eye. Even when a building appears relatively intact, potentially harmful particles and chemical residues may remain on its surfaces and in the surrounding environment.\n\nThis raises a challenge in how fire damage is perceived and assessed. Residents, insurance assessors, and others may underestimate the extent of environmental damage when relying primarily on visible evidence.\n\nIn response, I began exploring the possibility of an application through which residents could upload photographs or 3D scans of their fire-affected homes and explore potential patterns of particle deposition and contamination through scientifically informed visualization.\n\nThis led to the development of an interactive scanning interface as an initial prototype. Rather than presenting environmental risks solely through numerical data or static images, I wanted to explore how people could actively investigate their surroundings and encounter otherwise invisible threats in a more intuitive way.",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/images/scientist.jpg",
+              "alt": "Scientist explaining a fire-affected residential property in Altadena.",
+              "caption": "Field research at a fire-affected residential property in Altadena, 2026."
+            },
+            {
+              "type": "image",
+              "src": "assets/images/fire_field.png",
+              "alt": "Exterior wall and doorway at the Altadena field research site."
+            }
+          ],
+          "phaseLabel": "Early Research & Development",
+          "conceptDiagram": {
+            "title": "Initial Design Concept",
+            "nodes": [
+              {
+                "title": "Resident",
+                "lines": [
+                  "Photograph or 3D scan",
+                  "of a fire-affected home"
+                ]
+              },
+              {
+                "title": "Proposed Application",
+                "lines": [
+                  "Physics-informed",
+                  "particle visualization"
+                ]
+              },
+              {
+                "title": "Interactive Inspection",
+                "lines": [
+                  "Explore potential",
+                  "invisible threats"
+                ]
+              }
+            ],
+            "caption": "Proposed application concept — early research stage."
+          },
+          "closingText": "The proposed application is an early design concept, not a method for accurately measuring or predicting residential contamination from photographs alone. Section 03 presents the implemented Blender prototype as an illustrative physics-informed simulation."
+        },
+        {
+          "id": "prototype",
+          "number": "03",
+          "category": "Initial Prototype",
+          "title": "Scanning the Invisible",
+          "text": "Interactive particle inspection prototype developed in Blender using a 3D scan of an actual fire-affected residential property in Altadena, 2026.\n\nThis is an illustrative physics-informed simulation, not a measured contamination map of the property.",
+          "media": [
+            {
+              "type": "video",
+              "src": "assets/videos/Fire_scanning.mp4",
+              "caption": "Blender prototype: interactive scanning of an illustrative physics-informed particle simulation."
+            }
+          ],
+          "references": [
+            {
+              "category": "Wind & Particle Deposition",
+              "citation": "Ahmadi, G., & Li, A. (2000). Computer simulation of particle transport and deposition near a small isolated building.",
+              "url": "https://www.sciencedirect.com/science/article/abs/pii/S0167610599000483?via%3Dihub",
+              "label": "Read Paper"
+            },
+            {
+              "category": "Metal Composition",
+              "citation": "Namayandeh et al. (2026). Post-Fire Resuspension of Metal Toxins at the Wildland–Urban Interface.",
+              "url": "https://eartharxiv.org/repository/view/14770/",
+              "label": "Read Preprint"
+            }
+          ]
+        },
+        {
+          "id": "development",
           "number": "04",
-          "title": "Data Classification & Methodology",
-          "text": "",
+          "category": "Research Development",
+          "title": "From Physical Traces to Human Observations",
+          "text": "While environmental monitoring systems measure airborne particles and pollutant concentrations, people experience disasters through their senses—seeing smoke, noticing unfamiliar smells, feeling physical discomfort, or observing changes in their surroundings. These experiences reveal aspects of an environmental event that may not be fully captured by scientific measurements alone.",
           "media": []
         },
         {
-          "id": "experiments",
+          "id": "ongoing",
           "number": "05",
-          "title": "Visualization Experiments",
+          "title": "Ongoing Research",
           "text": "",
           "media": []
-        },
-        {
-          "id": "visualization",
-          "number": "06",
-          "title": "Interactive Visualization",
-          "text": "",
-          "media": [],
-          "visualization": {
-            "src": "",
-            "title": "",
-            "caption": ""
-          }
         }
       ],
-      "showEmptyResearchSections": true
+      "showEmptyResearchSections": false,
+      "subtitle": "Human Perception and Scientific Data After the Eaton Fire"
     },
     {
       "id": "machine_drawing",
@@ -129,7 +362,8 @@
       "slides": [
         "Map.jpg"
       ],
-      "description": "Second Loop — Drawing Studies\n\nMachine Self-Observation / Generative Drawing / Mapping\n\nThis study explores how a machine might construct an image of its own body through partial observations.\n\nA camera observes a physical structure defined as the machine's body. Because it cannot see the entire body from a single position, the camera changes its angle every ten seconds, attempting to capture different parts of its body. Each camera image is translated into contours, which gradually accumulate into a layered drawing.\n\nInspired by the concept of palimpsest, where new marks are layered over traces of the past, earlier contours fade into gray while new observations are added. Rather than replacing previous images, each new observation builds upon them, creating a visual record of the machine's repeated attempts to observe itself.\n\nThe resulting self-portrait is not a complete representation of the body, but a collection of partial views recorded over time.\n\nAlongside the drawing system, A Map of Partial Views visualizes the camera's observation positions, field of view, and blind spots, revealing how the machine's representation is shaped by what it can and cannot see.\n\nTogether, these experiments investigate the relationship between sensing, movement, and representation, asking how a machine might come to know its own body through repeated, incomplete observations."
+      "description": "Second Loop — Drawing Studies\n\nMachine Self-Observation / Generative Drawing / Mapping\n\nThis study explores how a machine might construct an image of its own body through partial observations.\n\nA camera observes a physical structure defined as the machine's body. Because it cannot see the entire body from a single position, the camera changes its angle every ten seconds, attempting to capture different parts of its body. Each camera image is translated into contours, which gradually accumulate into a layered drawing.\n\nInspired by the concept of palimpsest, where new marks are layered over traces of the past, earlier contours fade into gray while new observations are added. Rather than replacing previous images, each new observation builds upon them, creating a visual record of the machine's repeated attempts to observe itself.\n\nThe resulting self-portrait is not a complete representation of the body, but a collection of partial views recorded over time.\n\nAlongside the drawing system, A Map of Partial Views visualizes the camera's observation positions, field of view, and blind spots, revealing how the machine's representation is shaped by what it can and cannot see.\n\nTogether, these experiments investigate the relationship between sensing, movement, and representation, asking how a machine might come to know its own body through repeated, incomplete observations.",
+      "year": 2026
     },
     {
       "id": "second_loop",
@@ -138,7 +372,8 @@
       "file": "Second_Loop.jpg",
       "thumb": "assets/images/Second_Loop.jpg",
       "thumbAspect": 0.6470588235294118,
-      "description": "Ongoing Research · 2026\n\nIf human self-reflection is the first loop, what might a second loop look like for machines?\n\nSecond Loop is an ongoing practice-based research project exploring the possibility of machine self-reflection through sensing, embodiment, and feedback.\n\nThe first loop refers to the human process of observing, interpreting, and reflecting on oneself. The second loop extends this process to machines, asking what happens when a machine turns its perception away from the external world and toward its own body.\n\nThrough experiments in self-observation, partial representations, and feedback, the project investigates how a machine's perception of its own body might influence its behavior, reshape its relationship to its original purpose, and challenge our understanding of self-awareness."
+      "description": "Ongoing Research · 2026\n\nIf human self-reflection is the first loop, what might a second loop look like for machines?\n\nSecond Loop is an ongoing practice-based research project exploring the possibility of machine self-reflection through sensing, embodiment, and feedback.\n\nThe first loop refers to the human process of observing, interpreting, and reflecting on oneself. The second loop extends this process to machines, asking what happens when a machine turns its perception away from the external world and toward its own body.\n\nThrough experiments in self-observation, partial representations, and feedback, the project investigates how a machine's perception of its own body might influence its behavior, reshape its relationship to its original purpose, and challenge our understanding of self-awareness.",
+      "year": 2026
     },
     {
       "id": "sam_and_cem",
@@ -186,7 +421,7 @@
     {
       "id": "cem",
       "type": "video",
-      "title": "CEM",
+      "title": "Cute Error Machine",
       "file": "CEM.mp4",
       "thumb": "CEM.png",
       "slides": [
@@ -642,8 +877,8 @@
     "sensing_altadena",
     "second_loop",
     "machine_drawing",
-    "sam_and_cem",
     "stzS77HykKA",
+    "sam_and_cem",
     "cem",
     "outside2",
     "mood_conductor",

@@ -5,3 +5,5 @@ assets/videos/*
 !assets/videos/HUD.mp4
 !assets/videos/Machine_Drawing.mp4
 .DS_Store
+
+!assets/videos/Fire_scanning.mp4
