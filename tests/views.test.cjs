@@ -57,7 +57,7 @@ test('actual sorting uses dates and manifest tie order, with explicit override',
  const years=result.filter(w=>w.year).map(w=>w.year);
  assert.ok(years.every((y,i)=>i===0 || years[i-1]>=y));
  assert.equal(sorted(['graphic1'])[0].id,'graphic1');
- assert.equal(result.at(-1).year,undefined);
+ assert.equal(result.at(-1).year,2022);
 });
 
 test('controls toggle supports outside dismissal and Escape without starting camera movement',()=>{

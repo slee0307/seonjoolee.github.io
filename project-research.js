@@ -125,6 +125,9 @@
     if (work.id === 'lunar_hud') wrapper.className+=' lunar-research';
     if (work.id === 'sensing_altadena') wrapper.className+=' altadena-research';
     if (work.id === 'stzS77HykKA') wrapper.className+=' rorschach-research';
+    if (work.id === 'second_loop') wrapper.className+=' second-loop-research';
+    if (work.id === 'partical') wrapper.className+=' digital-drift-research';
+    if (work.id === 'mood_conductor') wrapper.className+=' mood-conductor-research';
     for(const section of work.researchSections.filter(section => work.showEmptyResearchSections || hasContent({...section, useProjectMedia:section.useProjectMedia && primaryMedia.length > 0}))) {
       if(section.phaseLabel) wrapper.appendChild(el('p','research-phase',section.phaseLabel));
       const node=el('section','research-section');
@@ -135,6 +138,7 @@
         heading.appendChild(el('span','research-number',section.number)); heading.appendChild(el('span','',section.title));
         prose.appendChild(heading);
       }
+      if(text(section.contextText)) prose.appendChild(el('p','research-caption',section.contextText));
       if(text(section.text)) {
         if(section.emphasizedParagraphs?.length) {
           for(const paragraph of section.text.split('\n\n')) {

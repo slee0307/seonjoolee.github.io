@@ -425,6 +425,14 @@
     .full-project-media[data-layout="cem-process"] figure:nth-child(3) img { height:clamp(180px,38vw,460px); object-fit:contain; background:transparent; }
     #projectPage .full-project-media[data-layout="cem-process"] figcaption { max-width:760px; font-size:16px; color:rgba(234,234,234,.8); margin-top:24px; }
     .project-pagination { display:flex; flex-wrap:wrap; gap:24px 40px; justify-content:space-between; margin-top:64px; font-size:14px; }
+    #projectPage .project-collection { margin:48px 0 64px; }
+    #projectPage .project-collection .collection-label { color:rgba(234,234,234,.5); font-size:14px; margin:0 0 12px; }
+    #projectPage .project-collection h2 { font-size:clamp(20px,2.5vw,26px); font-weight:600; line-height:1.4; margin:0 0 20px; }
+    #projectPage .project-collection .full-project-description { margin:0 0 28px; }
+    #projectPage .project-media-heading { margin:0 0 28px; }
+    #projectPage .full-project-media[data-layout="collection-pair"] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:800px; margin:auto; }
+    #projectPage .full-project-media[data-layout="collection-pair"] figure { margin:0; min-width:0; }
+    #projectPage .full-project-media[data-layout="collection-pair"] img { height:clamp(200px,42vw,500px); max-height:none; object-fit:contain; background:transparent; }
     .project-pagination a { flex:1 1 220px; }
     .next-project { text-align:right; }
     body.project-open #viewToggle, body.project-open #nav, body.project-open #hint, body.project-open #projectList { visibility:hidden; }
@@ -478,15 +486,17 @@
       #projectPage .research-section .project-metadata { order:-1; }
     }
     /* Shared editorial spacing for the research detail pages. */
-    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research) .research-section { margin:0 0 clamp(64px,8vw,112px); }
-    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research) .research-category { font-size:14px; color:rgba(234,234,234,.5); margin:0 0 12px; }
-    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research) .research-number { font-size:14px; }
-    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research) .research-caption { font-size:14px; }
-    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research) .full-project-media img { max-height:none; }
-    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research) .full-project-media video { max-height:none; height:auto; }
-    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research) .full-project-media figure { margin:0; }
+    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research,.second-loop-research,.digital-drift-research,.mood-conductor-research) .research-section { margin:0 0 clamp(64px,8vw,112px); }
+    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research,.second-loop-research,.digital-drift-research,.mood-conductor-research) .research-category { font-size:14px; color:rgba(234,234,234,.5); margin:0 0 12px; }
+    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research,.second-loop-research,.digital-drift-research,.mood-conductor-research) .research-number { font-size:14px; }
+    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research,.second-loop-research,.digital-drift-research,.mood-conductor-research) .research-caption { font-size:14px; }
+    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research,.second-loop-research,.digital-drift-research,.mood-conductor-research) .full-project-media img { max-height:none; }
+    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research,.second-loop-research,.digital-drift-research,.mood-conductor-research) .full-project-media video { max-height:none; height:auto; }
+    #projectPage :is(.lunar-research,.altadena-research,.rorschach-research,.second-loop-research,.digital-drift-research,.mood-conductor-research) .full-project-media figure { margin:0; }
     #projectPage .rorschach-research .full-project-media figure + figure { margin-top:32px; }
     #projectPage .rorschach-research [aria-labelledby="research-deconstruction"] figcaption { text-align:center; }
+    #projectPage .second-loop-research .full-project-media + .research-text { margin-top:32px; }
+    #projectPage .second-loop-research [aria-labelledby="research-framework"] .full-project-media { max-width:480px; margin:0 auto; }
     #projectPage .lunar-research .research-enlarge { display:block; width:100%; cursor:zoom-in; }
     #projectPage .lunar-research .research-enlarge:focus-visible { outline:2px solid currentColor; outline-offset:6px; }
     #projectPage .lunar-research [data-layout="prototype-pair"] { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:800px; margin:auto; }
@@ -1091,6 +1101,9 @@ function openWork(card) {
 
         return {
           id: it.id,
+          aliases: Array.isArray(it.aliases) ? it.aliases : [],
+          aliasSections: it.aliasSections || {},
+          spatialStudy: it.spatialStudy || null,
           date: it.date || (it.year ? String(it.year) : ""),
           year: it.year || (it.date ? String(it.date).slice(0, 4) : ""),
           status: it.status || "",
@@ -1104,6 +1117,8 @@ function openWork(card) {
           description: it.description || "",
           detailDescription: it.detailDescription,
           detailMediaCaptions: it.detailMediaCaptions || {},
+          beforeMedia: it.beforeMedia || null,
+          mediaHeading: it.mediaHeading || null,
           feature: it.feature || null,
           metadata: it.metadata || {},
           researchSections: Array.isArray(it.researchSections) ? it.researchSections : undefined,
@@ -1215,7 +1230,7 @@ const cards = [];
 const alignCards = [];
 
 
-const featuredIds = ["stzs77hykka", "cem", "sam_and_cem", "trailer", "outside2", "mood_conductor", "hand_tracking", "unknown_world", "lunar_hud", "sensing_altadena", "second_loop", "machine_drawing"];
+const featuredIds = ["stzs77hykka", "cem", "sam_and_cem", "trailer", "outside2", "mood_conductor", "unknown_world", "lunar_hud", "sensing_altadena", "second_loop"];
 
 // ❌ const 삭제하고 let만 사용
 let orderedWorks = priorityWorks.concat(otherWorks);
@@ -1247,8 +1262,6 @@ for (const featuredId of featuredIds.slice().reverse()) {
         // Exchange Sam and CEM with Second Loop in the spatial view.
         index = ({ 2: 10, 10: 2 })[index] ?? index;
         if (index === 10) return new THREE.Vector3(-5, 6, FRONT_Z - 3);
-        // Keep the Map study in the opening gallery without moving the newer iCloud cards.
-        if (index === 11) return new THREE.Vector3(17, 6, FRONT_Z - 3);
         // Spatial-only swaps: Sam ↔ Lunar HUD, Sound in Your Hands ↔ Sensing Altadena.
         // Project ordering and list targets remain independent of these slots.
         index = ({ 2: 8, 8: 2, 6: 9, 9: 6 })[index] ?? index;
@@ -1281,27 +1294,30 @@ for (const featuredId of featuredIds.slice().reverse()) {
       // Additional side-gallery copies preserved from the incoming layout commits.
       const sideCopies = [
         { id: "partical", angle: -60, height: 3 },
-        { id: "machine_signal", angle: -85, height: -2 },
-        { id: "ascii", angle: 90, height: 4 }
+        { id: "ascii", angle: 90, height: 4 },
+        ...orderedWorks.filter(work => work.spatialStudy).map(work => ({
+          id: work.id, position: [17, 6, FRONT_Z - 3], cardHeight: 4.7,
+          workOverride: work.spatialStudy
+        }))
       ].filter(copy => orderedWorks.some(work => work.id === copy.id));
       for (let i = 0; i < CARD_COUNT + sideCopies.length; i++){
         // ✅ 1) orderedWorks 전체를 먼저 한 번씩 생성
         // ✅ 2) 남는 카드만 랜덤으로 채움
         const sideCopy = sideCopies[i - CARD_COUNT];
-        const work = sideCopy ? orderedWorks.find(work => work.id === sideCopy.id)
+        const work = sideCopy ? {...orderedWorks.find(work => work.id === sideCopy.id), ...sideCopy.workOverride}
           : (i < orderedWorks.length) ? orderedWorks[i] : pickSurroundingWork(i - orderedWorks.length);
         const mat  = createMaterial(work);
 
         // Keep these neighboring featured cards from growing into each other on reload.
         const spacedFeatured = i < frontCount && ["sam_and_cem", "trailer", "mood_conductor"].includes(work.id);
-        const fixedHeights = { lunar_hud: 3.2, sensing_altadena: 4.7, hand_tracking: 3.2, second_loop: 6, machine_drawing: 4.7 };
-        const h = fixedHeights[work.id] ?? (spacedFeatured ? 4.7 : (6.5 + Math.random() * 6.5) * (9/16));
+        const fixedHeights = { lunar_hud: 4, sensing_altadena: 5.8, second_loop: 6 };
+        const h = sideCopy?.cardHeight ?? fixedHeights[work.id] ?? (spacedFeatured ? 4.7 : (6.5 + Math.random() * 6.5) * (9/16));
         const w = h * work.thumbAspect;
         const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
 
 
         // Preserve the featured composition; spread all remaining cards around the viewer.
-        const p = sideCopy ? galleryCenter.clone().add(new THREE.Vector3(
+        const p = sideCopy?.position ? new THREE.Vector3(...sideCopy.position) : sideCopy ? galleryCenter.clone().add(new THREE.Vector3(
           Math.sin(THREE.MathUtils.degToRad(sideCopy.angle)) * 28,
           sideCopy.height,
           -Math.cos(THREE.MathUtils.degToRad(sideCopy.angle)) * 28
@@ -1783,8 +1799,7 @@ for (const featuredId of featuredIds.slice().reverse()) {
 
               const baseBright = THREE.MathUtils.lerp(1.0, 0.45, fade) * overlayDim * priorityBrightMul;
               const bright = isHover ? Math.min(1.15, baseBright + 0.25) : baseBright;
-              const floatingBrightness = m.userData.work.id === "second_loop" ? 0.75
-                : m.userData.work.id === "machine_drawing" ? 0.8 : 1.0;
+              const floatingBrightness = m.userData.work.id === "second_loop" ? 0.75 : 1.0;
               m.material.color.setScalar(bright * floatingBrightness);
             }
           }

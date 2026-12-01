@@ -3,14 +3,12 @@
     "lunar_hud",
     "sensing_altadena",
     "second_loop",
-    "machine_drawing",
     "stzS77HykKA",
     "cem",
     "sam_and_cem",
     "trailer",
     "outside2",
     "mood_conductor",
-    "hand_tracking",
     "fmp",
     "partical",
     "person",
@@ -353,34 +351,86 @@
       "subtitle": "Human Perception and Scientific Data After the Eaton Fire"
     },
     {
-      "id": "machine_drawing",
-      "type": "video",
-      "title": "Machine Drawing",
-      "file": "Machine_Drawing.mp4",
-      "thumb": "assets/images/Map.jpg",
-      "thumbAspect": 1.4142310018141504,
-      "slides": [
-        "Map.jpg"
-      ],
-      "description": "Second Loop — Drawing Studies\n\nMachine Self-Observation / Generative Drawing / Mapping\n\nThis study explores how a machine might construct an image of its own body through partial observations.\n\nA camera observes a physical structure defined as the machine's body. Because it cannot see the entire body from a single position, the camera changes its angle every ten seconds, attempting to capture different parts of its body. Each camera image is translated into contours, which gradually accumulate into a layered drawing.\n\nInspired by the concept of palimpsest, where new marks are layered over traces of the past, earlier contours fade into gray while new observations are added. Rather than replacing previous images, each new observation builds upon them, creating a visual record of the machine's repeated attempts to observe itself.\n\nThe resulting self-portrait is not a complete representation of the body, but a collection of partial views recorded over time.\n\nAlongside the drawing system, A Map of Partial Views visualizes the camera's observation positions, field of view, and blind spots, revealing how the machine's representation is shaped by what it can and cannot see.\n\nTogether, these experiments investigate the relationship between sensing, movement, and representation, asking how a machine might come to know its own body through repeated, incomplete observations.",
-      "year": 2026,
-      "metadata": {
-        "medium": "Computational Drawing, Robotic Installation",
-        "hardware": "Camera, Servo Motor, ESP32",
-        "softwareCode": "TouchDesigner, Arduino IDE",
-        "technologies": "Computer Vision, Contour Extraction, Image Processing, Physical Computing"
-      }
-    },
-    {
       "id": "second_loop",
       "type": "image",
       "title": "Second Loop",
       "file": "Second_Loop.jpg",
       "thumb": "assets/images/Second_Loop.jpg",
       "thumbAspect": 0.6470588235294118,
-      "description": "Ongoing Research · 2026\n\nIf human self-reflection is the first loop, what might a second loop look like for machines?\n\nSecond Loop is an ongoing practice-based research project exploring the possibility of machine self-reflection through sensing, embodiment, and feedback.\n\nThe first loop refers to the human process of observing, interpreting, and reflecting on oneself. The second loop extends this process to machines, asking what happens when a machine turns its perception away from the external world and toward its own body.\n\nThrough experiments in self-observation, partial representations, and feedback, the project investigates how a machine's perception of its own body might influence its behavior, reshape its relationship to its original purpose, and challenge our understanding of self-awareness.",
+      "description": "If human self-reflection is the first loop, what might a second loop look like for machines?\n\nSecond Loop is an ongoing practice-based research project exploring the possibility of machine self-reflection through sensing, embodiment, and feedback.\n\nThe first loop refers to the human process of observing, interpreting, and reflecting on oneself. The second loop extends this process to machines, asking what happens when a machine turns its perception away from the external world and toward its own body.\n\nThrough experiments in self-observation, partial representations, and feedback, the project investigates how a machine's perception of its own body might influence its behavior, reshape its relationship to its original purpose, and challenge our understanding of self-awareness.",
       "year": 2026,
-      "status": "ongoing"
+      "status": "ongoing",
+      "dateLabel": "2026–Present · Ongoing Research",
+      "aliases": [
+        "machine_drawing"
+      ],
+      "metadata": {
+        "medium": "Practice-Based Research, Computational Drawing, Robotic Installation",
+        "hardware": "Camera, Servo Motor, ESP32",
+        "softwareCode": "TouchDesigner, Arduino IDE",
+        "technologies": "Computer Vision, Contour Extraction, Image Processing, Physical Computing"
+      },
+      "researchSections": [
+        {
+          "id": "overview",
+          "title": "Project Overview",
+          "hideHeading": true,
+          "text": "If human self-reflection is the first loop, what might a second loop look like for machines?\n\nSecond Loop is an ongoing practice-based research project exploring the possibility of machine self-reflection through sensing, embodiment, and feedback.\n\nThe first loop refers to the human process of observing, interpreting, and reflecting on oneself. The second loop extends this process to machines, asking what happens when a machine turns its perception away from the external world and toward its own body.\n\nThrough experiments in self-observation, partial representations, and feedback, the project investigates how a machine's perception of its own body might influence its behavior, reshape its relationship to its original purpose, and challenge our understanding of self-awareness."
+        },
+        {
+          "id": "framework",
+          "number": "01",
+          "category": "Conceptual Framework",
+          "title": "The Second Loop of Perception",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/images/Second_Loop.jpg",
+              "alt": "Second Loop conceptual framework poster."
+            }
+          ]
+        },
+        {
+          "id": "machine-drawing",
+          "number": "02",
+          "category": "Self-Observation Study",
+          "title": "Machine Drawing",
+          "contextText": "Second Loop — Drawing Studies\n\nMachine Self-Observation / Generative Drawing / Mapping",
+          "text": "This study explores how a machine might construct an image of its own body through partial observations.\n\nA camera observes a physical structure defined as the machine's body. Because it cannot see the entire body from a single position, the camera changes its angle every ten seconds, attempting to capture different parts of its body. Each camera image is translated into contours, which gradually accumulate into a layered drawing.\n\nInspired by the concept of palimpsest, where new marks are layered over traces of the past, earlier contours fade into gray while new observations are added. Rather than replacing previous images, each new observation builds upon them, creating a visual record of the machine's repeated attempts to observe itself.\n\nThe resulting self-portrait is not a complete representation of the body, but a collection of partial views recorded over time.",
+          "media": [
+            {
+              "type": "video",
+              "src": "assets/videos/Machine_Drawing.mp4"
+            }
+          ]
+        },
+        {
+          "id": "partial-views",
+          "number": "03",
+          "category": "Spatial Mapping",
+          "title": "A Map of Partial Views",
+          "text": "Alongside the drawing system, A Map of Partial Views visualizes the camera's observation positions, field of view, and blind spots, revealing how the machine's representation is shaped by what it can and cannot see.",
+          "media": [
+            {
+              "type": "image",
+              "src": "assets/images/Map.jpg",
+              "alt": "A Map of Partial Views — camera observation positions, field of view, and blind spots."
+            }
+          ],
+          "closingText": "Together, these experiments investigate the relationship between sensing, movement, and representation, asking how a machine might come to know its own body through repeated, incomplete observations."
+        }
+      ],
+      "spatialStudy": {
+        "title": "Machine Drawing",
+        "type": "video",
+        "src": "assets/videos/Machine_Drawing.mp4",
+        "thumb": "assets/images/Map.jpg",
+        "thumbAspect": 1.4142310018141504,
+        "slides": [
+          "assets/images/Map.jpg"
+        ],
+        "description": "Second Loop — Drawing Studies\n\nMachine Self-Observation / Generative Drawing / Mapping\n\nThis study explores how a machine might construct an image of its own body through partial observations.\n\nA camera observes a physical structure defined as the machine's body. Because it cannot see the entire body from a single position, the camera changes its angle every ten seconds, attempting to capture different parts of its body. Each camera image is translated into contours, which gradually accumulate into a layered drawing.\n\nInspired by the concept of palimpsest, where new marks are layered over traces of the past, earlier contours fade into gray while new observations are added. Rather than replacing previous images, each new observation builds upon them, creating a visual record of the machine's repeated attempts to observe itself.\n\nThe resulting self-portrait is not a complete representation of the body, but a collection of partial views recorded over time.\n\nAlongside the drawing system, A Map of Partial Views visualizes the camera's observation positions, field of view, and blind spots, revealing how the machine's representation is shaped by what it can and cannot see.\n\nTogether, these experiments investigate the relationship between sensing, movement, and representation, asking how a machine might come to know its own body through repeated, incomplete observations."
+      }
     },
     {
       "id": "sam_and_cem",
@@ -517,7 +567,28 @@
       "detailMediaCaptions": {
         "3": "Earlier Prototype, 2025\n\nAn earlier version of CEM translated its interpretation of the viewer’s emotional state into a printed label. The physical printout made the machine’s judgment tangible, creating a lasting record of how an emotional experience had been reduced to a single category.\n\nIn the 2026 version, the printing mechanism was replaced by an integrated display, while the object’s visual form was further developed to explore the contrast between approachability and opacity."
       },
-      "mediaLayout": "cem-process"
+      "mediaLayout": "cem-process",
+      "beforeMedia": {
+        "category": "Art Collection",
+        "title": "01　STILE Downtown Los Angeles",
+        "text": "Photographic work from CEM, part of the hotel's permanent art collection.",
+        "media": [
+          {
+            "type": "image",
+            "src": "assets/images/CEMLA.png",
+            "alt": "CEM displayed at STILE Downtown Los Angeles."
+          },
+          {
+            "type": "image",
+            "src": "assets/images/CEMLA2.jpg",
+            "alt": "Close view of CEM at STILE Downtown Los Angeles."
+          }
+        ]
+      },
+      "mediaHeading": {
+        "category": "Visual Documentation",
+        "title": "02　Cute Error Machine"
+      }
     },
     {
       "id": "outside2",
@@ -546,18 +617,57 @@
       "file": "mood_conductor.mov",
       "thumb": "mood_conductor.jpg",
       "youtube": "UfMzmrSV7N8",
-      "description": "Mood Conductor (2025) is an interactive music system that allows users to select and perform emotional states through hand-tracking gestures. Using MediaPipe-based tracking and real-time mapping, the user’s movement functions like conducting, shifting musical atmosphere by controlling parameters such as volume, intensity, and preset switching in Ableton.\n\nThe work focuses on the translation between bodily gesture and emotional sound. Instead of treating emotion as a fixed label, the system emphasizes transition and modulation. A single gesture can gradually move the composition from one mood to another, highlighting how affect can be experienced as a spectrum rather than a discrete state.\n\nBy combining live input with immediate sonic feedback, Mood Conductor explores how interactive systems can externalize internal feeling, and how digital tools can shape the way we express, perform, and recognize emotion in real time.",
+      "description": "Mood Conductor is an interactive music system that allows users to select and perform emotional states through hand-tracking gestures.\n\nThe work focuses on the translation between bodily gesture and emotional sound. Instead of treating emotion as a fixed label, the system emphasizes transition and modulation. A single gesture can gradually move the composition from one mood to another, highlighting how affect can be experienced as a spectrum rather than a discrete state.\n\nBy combining live input with immediate sonic feedback, Mood Conductor explores how interactive systems can externalize internal feeling, and how digital tools can shape the way we express, perform, and recognize emotion in real time.\n\nUsing MediaPipe-based tracking and real-time mapping, the user’s movement functions like conducting, shifting musical atmosphere by controlling parameters such as volume, intensity, and preset switching in Ableton.\n\nBuilding upon Sound in Your Hands, an earlier experiment in gesture-based sound control, Mood Conductor extends the interaction from controlling musical parameters to exploring emotional expression through sound.",
       "year": 2025,
       "metadata": {
-        "medium": "Interactive music system",
+        "medium": "Interactive Music System",
         "materials": "",
         "hardware": "",
-        "softwareCode": "MediaPipe, Ableton, TouchDesigner",
-        "technologies": "Hand tracking; real-time gesture-to-sound mapping",
+        "softwareCode": "TouchDesigner, MediaPipe, Ableton Live",
+        "technologies": "Computer Vision, Hand Tracking, Gesture Recognition, Gesture-to-Sound Mapping, Real-Time Audio Processing",
         "dimensions": "",
         "role": "",
         "collaborators": ""
-      }
+      },
+      "aliases": [
+        "hand_tracking"
+      ],
+      "aliasSections": {
+        "hand_tracking": "sound-in-your-hands"
+      },
+      "researchSections": [
+        {
+          "id": "overview",
+          "title": "Project Overview",
+          "hideHeading": true,
+          "text": "Mood Conductor is an interactive music system that allows users to select and perform emotional states through hand-tracking gestures.\n\nThe work focuses on the translation between bodily gesture and emotional sound. Instead of treating emotion as a fixed label, the system emphasizes transition and modulation. A single gesture can gradually move the composition from one mood to another, highlighting how affect can be experienced as a spectrum rather than a discrete state.\n\nBy combining live input with immediate sonic feedback, Mood Conductor explores how interactive systems can externalize internal feeling, and how digital tools can shape the way we express, perform, and recognize emotion in real time.\n\nUsing MediaPipe-based tracking and real-time mapping, the user’s movement functions like conducting, shifting musical atmosphere by controlling parameters such as volume, intensity, and preset switching in Ableton.\n\nBuilding upon Sound in Your Hands, an earlier experiment in gesture-based sound control, Mood Conductor extends the interaction from controlling musical parameters to exploring emotional expression through sound."
+        },
+        {
+          "id": "conducting-emotion",
+          "number": "01",
+          "category": "Gesture-Based Performance",
+          "title": "Conducting Emotion",
+          "media": [
+            {
+              "type": "youtube",
+              "src": "UfMzmrSV7N8"
+            }
+          ]
+        },
+        {
+          "id": "sound-in-your-hands",
+          "number": "02",
+          "category": "Initial Prototype",
+          "title": "Sound in Your Hands",
+          "text": "Sound in Your Hands (2025) is an interactive study using MediaPipe-based hand tracking to control musical parameters in real time. The project maps hand movement to changes such as volume control and switching between different sound states, testing how gesture can function as a practical interface for live performance.\n\nRather than treating the hand as a simple input device, the work focuses on expressiveness and responsiveness. It examines how subtle variations in movement can create perceptible shifts in sound, and how an interface can support an embodied sense of control.\n\nAs an experiment, this project also functions as a technical and conceptual foundation for later works that connect affect, motion, and live sound systems.",
+          "media": [
+            {
+              "type": "youtube",
+              "src": "g-zxB0aLuqU"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "trailer",
@@ -600,44 +710,78 @@
       }
     },
     {
-      "id": "hand_tracking",
-      "type": "video",
-      "title": "Sound in Your Hands",
-      "file": "hand_tracking.mp4",
-      "thumb": "hand_tracking.jpg",
-      "youtube": "g-zxB0aLuqU",
-      "description": "Sound in Your Hands (2025) is an interactive study using MediaPipe-based hand tracking to control musical parameters in real time. The project maps hand movement to changes such as volume control and switching between different sound states, testing how gesture can function as a practical interface for live performance.\n\nRather than treating the hand as a simple input device, the work focuses on expressiveness and responsiveness. It examines how subtle variations in movement can create perceptible shifts in sound, and how an interface can support an embodied sense of control.\n\nAs an experiment, this project also functions as a technical and conceptual foundation for later works that connect affect, motion, and live sound systems.",
-      "year": 2025,
-      "metadata": {
-        "medium": "Interactive Sound System",
-        "materials": "",
-        "hardware": "",
-        "softwareCode": "TouchDesigner, MediaPipe",
-        "technologies": "Computer Vision, Hand Tracking, Gesture Recognition, Real-Time Audio Processing",
-        "dimensions": "",
-        "role": "",
-        "collaborators": ""
-      }
-    },
-    {
       "id": "partical",
       "type": "video",
       "title": "Digital Drift",
       "file": "partical.mp4",
       "thumb": "partical.jpg",
       "youtube": "53B7VW4O13E",
-      "description": "Digital Drift (2023) explores the persistent overlap between natural and digital environments. Even when we seek rest or refuge in nature, our devices remain present, tracking location and extending digital connection into physical space. The work begins from this tension and asks what it means to experience nature through systems that continuously measure, translate, and mediate it.\n\nUsing this premise, the project transforms natural imagery into particle-based visual structures. The particle aesthetic becomes a metaphor for how contemporary experience is often broken into units, processed, and reconstructed. By rendering nature through computational particles, the work suggests both beauty and distance: nature remains visually present, yet it is also filtered into a digital language.\n\nUltimately, the project emphasizes balance. It considers how we might coexist with these two spaces without treating them as opposites, and how digital mediation can reshape not only how we see nature, but how we understand our relationship to it.",
+      "description": "Digital Drift (2023) explores the persistent overlap between natural and digital environments. Even when we seek rest or refuge in nature, our devices remain present, tracking location and extending digital connection into physical space. The work begins from this tension and asks what it means to experience nature through systems that continuously measure, translate, and mediate it.\n\nUsing this premise, the project transforms natural imagery into particle-based visual structures. The particle aesthetic becomes a metaphor for how contemporary experience is often broken into units, processed, and reconstructed. By rendering nature through computational particles, the work suggests both beauty and distance: nature remains visually present, yet it is also filtered into a digital language.\n\nUltimately, the project emphasizes balance. It considers how we might coexist with these two spaces without treating them as opposites, and how digital mediation can reshape not only how we see nature, but how we understand our relationship to it.\n\nThe project extends across three explorations: computational imagery, dimensional display, and technological embodiment. Through these different formats, it examines how digital mediation shapes our perception of nature, our experience of space, and our relationship with our own bodies.",
       "year": 2023,
       "metadata": {
-        "medium": "Video",
-        "materials": "",
-        "hardware": "",
+        "medium": "Single-Channel Video, Light Field Display, Multi-Screen Moving Image",
+        "materials": "3D-Printed Objects",
+        "hardware": "Looking Glass Display, Digital Displays",
         "softwareCode": "TouchDesigner",
-        "technologies": "",
+        "technologies": "Particle Systems, Light Field Visualization, 3D Printing",
         "dimensions": "",
         "role": "",
         "collaborators": ""
-      }
+      },
+      "aliases": [
+        "looking_glass",
+        "machine_signal"
+      ],
+      "aliasSections": {
+        "looking_glass": "looking-glass",
+        "machine_signal": "machine-signal"
+      },
+      "researchSections": [
+        {
+          "id": "overview",
+          "title": "Project Overview",
+          "hideHeading": true,
+          "text": "Digital Drift (2023) explores the persistent overlap between natural and digital environments. Even when we seek rest or refuge in nature, our devices remain present, tracking location and extending digital connection into physical space. The work begins from this tension and asks what it means to experience nature through systems that continuously measure, translate, and mediate it.\n\nUsing this premise, the project transforms natural imagery into particle-based visual structures. The particle aesthetic becomes a metaphor for how contemporary experience is often broken into units, processed, and reconstructed. By rendering nature through computational particles, the work suggests both beauty and distance: nature remains visually present, yet it is also filtered into a digital language.\n\nUltimately, the project emphasizes balance. It considers how we might coexist with these two spaces without treating them as opposites, and how digital mediation can reshape not only how we see nature, but how we understand our relationship to it.\n\nThe project extends across three explorations: computational imagery, dimensional display, and technological embodiment. Through these different formats, it examines how digital mediation shapes our perception of nature, our experience of space, and our relationship with our own bodies."
+        },
+        {
+          "id": "digital-drift",
+          "number": "01",
+          "category": "Computational Nature",
+          "title": "Digital Drift",
+          "media": [
+            {
+              "type": "youtube",
+              "src": "53B7VW4O13E"
+            }
+          ]
+        },
+        {
+          "id": "looking-glass",
+          "number": "02",
+          "category": "Dimensional Perception",
+          "title": "Looking Glass",
+          "text": "Looking Glass (2023) presents visuals related to Digital Drift through a holographic display format, shifting the viewing experience from a flat screen to a dimensional image space.\n\nThe work considers how depth, presence, and materiality change when imagery is perceived as floating or volumetric. It proposes that not only the image content, but also the display format, participates in shaping our relationship to digital nature.",
+          "media": [
+            {
+              "type": "youtube",
+              "src": "w7qZciGLXOA"
+            }
+          ]
+        },
+        {
+          "id": "machine-signal",
+          "number": "03",
+          "category": "Technological Embodiment",
+          "title": "Machine Signal",
+          "text": "Machine Signal (2023) explores the contrast between our embodied existence in nature and our constant interaction with digital devices, focusing on the forms and movements of the human body.\n\nIn response, I produced a bone-like form through 3D printing, drawing from skeletal motion and bodily geometry. The wiring of digital devices is reimagined as veins, proposing a merged metaphor where technological infrastructure becomes an extension of the human body.\n\nPresented across multiple screens, the work uses a distributed display approach to intensify immersion and invites viewers to reflect on how digital systems are increasingly intertwined with how we move, perceive, and occupy space.",
+          "media": [
+            {
+              "type": "youtube",
+              "src": "siabP6Wx0C0"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "person",
@@ -656,7 +800,8 @@
         "dimensions": "",
         "role": "",
         "collaborators": ""
-      }
+      },
+      "year": 2024
     },
     {
       "id": "unknown_world",
@@ -746,65 +891,6 @@
       }
     },
     {
-      "id": "looking_glass",
-      "type": "video",
-      "title": "Looking Glass",
-      "file": "looking_glass.mp4",
-      "thumb": "looking_glass.jpg",
-      "youtube": "w7qZciGLXOA",
-      "description": "Looking Glass (2023) presents visuals related to Digital Drift through a holographic display format, shifting the viewing experience from a flat screen to a dimensional image space.\n\nThe work considers how depth, presence, and materiality change when imagery is perceived as floating or volumetric. It proposes that not only the image content, but also the display format, participates in shaping our relationship to digital nature.",
-      "year": 2023,
-      "metadata": {
-        "medium": "Holographic display",
-        "materials": "",
-        "hardware": "",
-        "softwareCode": "",
-        "technologies": "",
-        "dimensions": "",
-        "role": "",
-        "collaborators": ""
-      }
-    },
-    {
-      "id": "machine_signal",
-      "type": "video",
-      "title": "Machine Signal",
-      "file": "machine_signal.mp4",
-      "thumb": "machine_signal.jpg",
-      "youtube": "siabP6Wx0C0",
-      "description": "Machine Signal (2023) explores the contrast between our embodied existence in nature and our constant interaction with digital devices, focusing on the forms and movements of the human body.\n\nIn response, I produced a bone-like form through 3D printing, drawing from skeletal motion and bodily geometry. The wiring of digital devices is reimagined as veins, proposing a merged metaphor where technological infrastructure becomes an extension of the human body.\n\nPresented across multiple screens, the work uses a distributed display approach to intensify immersion and invites viewers to reflect on how digital systems are increasingly intertwined with how we move, perceive, and occupy space.",
-      "year": 2023,
-      "metadata": {
-        "medium": "Multi-screen moving image",
-        "materials": "",
-        "hardware": "",
-        "softwareCode": "",
-        "technologies": "3D printing",
-        "dimensions": "",
-        "role": "",
-        "collaborators": ""
-      }
-    },
-    {
-      "id": "yanya",
-      "type": "video",
-      "title": "Yanya X Seonjoo",
-      "file": "yanya.mov",
-      "thumb": "yanya.jpg",
-      "youtube": "TjGPkf73Nfo",
-      "description": "This collaborative video was created with Central Saint Martins MA Womenswear designer Yanya Cheng. Through generative methods, I reinterpreted one garment from her collection within a digital environment.\n\nYanya’s work draws from AI algorithms and pixel-based imagery, using straight lines and angular shapes to emphasize recurring rectangular motifs. I translated these qualities into a consistent digital visual structure, where elements are deconstructed and reassembled in real time.\n\nBy shifting the garment from a physical object into a computational form, the project highlights fashion as a transformable system and proposes how digital tools can expand design language through dynamic reconfiguration.",
-      "metadata": {
-        "medium": "Collaborative video",
-        "materials": "",
-        "hardware": "",
-        "softwareCode": "",
-        "technologies": "",
-        "dimensions": "",
-        "role": "Generative reinterpretation of a garment in a digital environment",
-        "collaborators": "Yanya Cheng — Central Saint Martins MA Womenswear"
-      }
-    },
-    {
       "id": "graphic1",
       "type": "image",
       "title": "Graphic 1",
@@ -820,7 +906,8 @@
         "dimensions": "",
         "role": "",
         "collaborators": ""
-      }
+      },
+      "year": 2022
     },
     {
       "id": "graphic2",
@@ -838,7 +925,8 @@
         "dimensions": "",
         "role": "",
         "collaborators": ""
-      }
+      },
+      "year": 2022
     },
     {
       "id": "g_person1",
@@ -856,7 +944,8 @@
         "dimensions": "",
         "role": "",
         "collaborators": ""
-      }
+      },
+      "year": 2022
     },
     {
       "id": "g_person2",
@@ -874,7 +963,8 @@
         "dimensions": "",
         "role": "",
         "collaborators": ""
-      }
+      },
+      "year": 2022
     },
     {
       "id": "g_person3",
@@ -892,7 +982,8 @@
         "dimensions": "",
         "role": "",
         "collaborators": ""
-      }
+      },
+      "year": 2022
     },
     {
       "id": "pink",
@@ -910,7 +1001,8 @@
         "dimensions": "",
         "role": "",
         "collaborators": ""
-      }
+      },
+      "year": 2022
     },
     {
       "id": "green",
@@ -928,7 +1020,8 @@
         "dimensions": "",
         "role": "",
         "collaborators": ""
-      }
+      },
+      "year": 2022
     },
     {
       "id": "yellow",
@@ -946,17 +1039,17 @@
         "dimensions": "",
         "role": "",
         "collaborators": ""
-      }
+      },
+      "year": 2022
     }
   ],
   "listOrder": [
     "lunar_hud",
     "sensing_altadena",
     "second_loop",
-    "machine_drawing",
     "stzS77HykKA",
-    "sam_and_cem",
     "cem",
+    "sam_and_cem",
     "outside2",
     "mood_conductor",
     "unknown_world"

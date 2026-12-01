@@ -27,6 +27,7 @@ function environment(href = 'https://example.com/') {
     addEventListener(event, handler) { this.events[event]=handler; }
     querySelectorAll(tag) { return this.children.flatMap(el => [...(el.tag===tag ? [el] : []), ...el.querySelectorAll(tag)]); }
     focus() {}
+    scrollIntoView() { this.scrolledIntoView=true; }
     pause() { this.paused=true; }
     showModal() { this.open=true; }
     close() { this.open=false; }
@@ -353,4 +354,101 @@ test('Rorschach keeps the complete overview before the video and all original im
   assert.equal(content.querySelectorAll('p').filter(p=>p.className==='research-text').length,4);
   assert.equal(sections[1].querySelectorAll('p').find(p=>p.className==='research-text').textContent,project.researchSections[1].text);
  } finally {works.pop();}
+});
+
+test('Second Loop unifies the studies and redirects the former Machine Drawing URL',()=>{
+ const manifest=require('../manifest.json');
+ const project=manifest.items.find(work=>work.id==='second_loop');
+ assert.equal(manifest.items.filter(work=>work.id==='second_loop').length,1);
+ assert.ok(!manifest.items.some(work=>work.id==='machine_drawing'));
+ assert.ok(!manifest.priority.includes('machine_drawing'));
+ assert.ok(!manifest.listOrder.includes('machine_drawing'));
+ assert.deepEqual(project.aliases,['machine_drawing']);
+ for(const requested of ['second_loop','machine_drawing']) {
+  const env=environment(`https://example.com/?project=${requested}&keep=1`);
+  works.push({...project,src:'assets/images/Second_Loop.jpg'});
+  try {
+   router(env,{view:'spatial'});
+   assert.equal(new URL(location.href).searchParams.get('project'),'second_loop');
+   assert.equal(new URL(location.href).searchParams.get('keep'),'1');
+   const content=env.elements.get('projectContent');
+   const sections=content.querySelectorAll('section');
+   assert.equal(sections.length,4);
+   assert.equal(content.querySelectorAll('h1')[0].textContent,'Second Loop');
+   assert.equal(content.querySelectorAll('p').find(n=>n.className==='full-project-year').textContent,'2026–Present · Ongoing Research');
+   assert.equal(sections[0].querySelectorAll('p').find(n=>n.className==='research-text').textContent,project.description);
+   assert.ok(project.description.startsWith('If human self-reflection is the first loop'));
+   assert.equal(sections[0].querySelectorAll('aside').length,1);
+   assert.deepEqual(content.querySelectorAll('h2').map(h=>h.children[1].textContent),['The Second Loop of Perception','Machine Drawing','A Map of Partial Views']);
+   assert.deepEqual(content.querySelectorAll('img').map(img=>img.src),['assets/images/Second_Loop.jpg','assets/images/Map.jpg']);
+   assert.equal(sections[2].querySelectorAll('video')[0].src,'assets/videos/Machine_Drawing.mp4');
+   assert.equal(sections[2].querySelectorAll('video')[0].controls,true);
+   assert.equal(sections[3].children.at(-1).textContent,project.researchSections[3].closingText);
+   assert.equal(content.querySelectorAll('video').length,1);
+  } finally {works.pop();}
+ }
+});
+
+
+test('Digital Drift merges three videos and redirects legacy URLs to the corresponding studies',()=>{
+ const manifest=require('../manifest.json');
+ const project=manifest.items.find(w=>w.id==='partical');
+ assert.equal(manifest.items.filter(w=>w.id==='partical').length,1);
+ for(const id of ['looking_glass','machine_signal']) {
+  assert.ok(!manifest.items.some(w=>w.id===id));
+  assert.ok(!manifest.priority.includes(id));
+  assert.ok(!manifest.listOrder.includes(id));
+ }
+ for(const id of ['partical','looking_glass','machine_signal']) {
+  const env=environment(`https://example.com/?project=${id}&keep=1`);
+  works.push(project);
+  try {
+   router(env,{view:'spatial'});
+   const url=new URL(location.href);
+   assert.equal(url.searchParams.get('project'),'partical');
+   assert.equal(url.searchParams.get('keep'),'1');
+   const content=env.elements.get('projectContent');
+   const sections=content.querySelectorAll('section');
+   assert.equal(sections.length,4);
+   assert.equal(content.querySelectorAll('h1')[0].textContent,'Digital Drift');
+   assert.equal(sections[0].querySelectorAll('p').find(n=>n.className==='research-text').textContent,project.description);
+   assert.equal(project.description.split('\n\n').length,4);
+   assert.equal(sections[0].querySelectorAll('aside').length,1);
+   assert.deepEqual(content.querySelectorAll('h2').map(h=>h.children[1].textContent),['Digital Drift','Looking Glass','Machine Signal']);
+   assert.deepEqual(content.querySelectorAll('iframe').map(f=>f.src),['53B7VW4O13E','w7qZciGLXOA','siabP6Wx0C0']);
+   for(const section of sections.slice(1)) assert.equal(section.querySelectorAll('iframe').length,1);
+   if(id!=='partical') {
+    assert.equal(url.hash,`#research-${project.aliasSections[id]}`);
+    const heading=content.querySelectorAll('h2').find(h=>h.id===url.hash.slice(1));
+    assert.equal(heading.scrolledIntoView,true);
+   }
+  } finally {works.pop();}
+ }
+});
+
+test('Mood Conductor preserves both studies and redirects the initial prototype URL',()=>{
+ const manifest=require('../manifest.json');
+ const project=manifest.items.find(w=>w.id==='mood_conductor');
+ assert.ok(!manifest.items.some(w=>w.id==='hand_tracking'));
+ for(const id of ['mood_conductor','hand_tracking']) {
+  const env=environment(`https://example.com/?project=${id}&keep=1`);
+  works.push(project);
+  try {
+   router(env,{view:'spatial'});
+   const url=new URL(location.href);
+   assert.equal(url.searchParams.get('project'),'mood_conductor');
+   assert.equal(url.searchParams.get('keep'),'1');
+   const content=env.elements.get('projectContent');
+   const sections=content.querySelectorAll('section');
+   assert.equal(sections.length,3);
+   assert.equal(sections[0].querySelectorAll('aside').length,1);
+   assert.equal(sections[0].querySelectorAll('p').find(n=>n.className==='research-text').textContent,project.description);
+   assert.deepEqual(content.querySelectorAll('h2').map(h=>h.children[1].textContent),['Conducting Emotion','Sound in Your Hands']);
+   assert.deepEqual(content.querySelectorAll('iframe').map(f=>f.src),['UfMzmrSV7N8','g-zxB0aLuqU']);
+   if(id==='hand_tracking') {
+    assert.equal(url.hash,'#research-sound-in-your-hands');
+    assert.equal(content.querySelectorAll('h2').find(h=>h.id===url.hash.slice(1)).scrolledIntoView,true);
+   }
+  } finally {works.pop();}
+ }
 });

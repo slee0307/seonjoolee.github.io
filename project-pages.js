@@ -182,8 +182,13 @@
     function render() {
       clearTimeout(scrollSaveTimer);
       restoring = true;
-      const id = currentProject();
-      const work = works.find(work => work.id === id);
+      let id = currentProject();
+      const work = works.find(work => work.id === id) || works.find(work => work.aliases?.includes(id));
+      const aliasSection = work?.aliasSections?.[id];
+      if (work && id !== work.id) {
+        id = work.id;
+        history.replaceState(history.state, '', urlFor(id) + (aliasSection ? `#research-${aliasSection}` : ''));
+      }
       // Stop media before removing a page, including on browser back/forward.
       page.querySelectorAll('video').forEach(video => video.pause());
       page.querySelectorAll('iframe').forEach(frame => frame.removeAttribute('src'));
@@ -241,6 +246,35 @@
         }
         section.appendChild(prose);
         article.appendChild(section);
+        if (work.beforeMedia) {
+          const feature = document.createElement('section');
+          feature.className = 'project-collection';
+          const label = document.createElement('p');
+          label.className = 'collection-label';
+          label.textContent = work.beforeMedia.category;
+          const heading = document.createElement('h2');
+          heading.textContent = work.beforeMedia.title;
+          const copy = document.createElement('p');
+          copy.className = 'full-project-description';
+          copy.textContent = work.beforeMedia.text;
+          feature.appendChild(label);
+          feature.appendChild(heading);
+          feature.appendChild(copy);
+          feature.appendChild(mediaGallery(work.beforeMedia.media,work.beforeMedia.title,embed,'collection-pair'));
+          article.appendChild(feature);
+        }
+        if (work.mediaHeading) {
+          const header = document.createElement('header');
+          header.className = 'project-collection project-media-heading';
+          const label = document.createElement('p');
+          label.className = 'collection-label';
+          label.textContent = work.mediaHeading.category;
+          const heading = document.createElement('h2');
+          heading.textContent = work.mediaHeading.title;
+          header.appendChild(label);
+          header.appendChild(heading);
+          article.appendChild(header);
+        }
         const slides = media(work).map((slide,index)=>work.detailMediaCaptions?.[index]
           ? {...slide,caption:work.detailMediaCaptions[index]} : slide);
         if (slides.length) article.appendChild(mediaGallery(slides, work.title, embed, work.mediaLayout, work.imageHeading));
@@ -264,6 +298,15 @@
       content.appendChild(article);
       title.focus({preventScroll:true});
       page.scrollTop = history.state?.projectScroll || 0;
+      const sectionId = aliasSection || (work?.aliasSections && Object.values(work.aliasSections).find(section => new URL(location.href).hash === `#research-${section}`));
+      if (sectionId) {
+        const heading = Array.from(article.querySelectorAll('h2')).find(node => node.id === `research-${sectionId}`);
+        if (heading) {
+          heading.tabIndex = -1;
+          heading.scrollIntoView({block:'start'});
+          heading.focus({preventScroll:true});
+        }
+      }
       restoring = false;
     }
     function navigate(id) {
